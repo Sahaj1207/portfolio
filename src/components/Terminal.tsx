@@ -80,7 +80,7 @@ const profileLines = () => [
 const developerMode = () => [
   <><span className="k">sleep          </span> <span className="r">command not found</span></>,
   <><span className="k">coffee         </span> <span className="g">■■■■■■■■</span><span className="k">■■</span> <span className="v">80%</span></>,
-  <><span className="k">side_projects  </span> <span className="v">11 and counting</span></>,
+  <><span className="k">side_projects  </span> <span className="v">16 and counting</span></>,
   <><span className="k">built_for_fun  </span> <span className="v">a Dynamic Island for Windows</span></>,
   <><span className="k">ideas.queue    </span> <span className="y">overflow ⚠</span></>,
   <><span className="k">git push -f    </span> <span className="v">never on main</span></>,
@@ -316,7 +316,7 @@ export function Terminal({ hasResume }: { hasResume: boolean }) {
           <><span className="p"> ▄█████████▄   </span> <span className="v">sahaj@github</span></>,
           <><span className="p"> ███ ▀▀▀ ███   </span> <span className="k">OS      </span> <span className="v">Windows, Android, iOS, web</span></>,
           <><span className="p"> ▀█████████▀   </span> <span className="k">Shell   </span> <span className="v">this one, in your browser</span></>,
-          <><span className="p">   ▀▀▀▀▀▀▀     </span> <span className="k">Uptime  </span> <span className="v">11 projects and counting</span></>,
+          <><span className="p">   ▀▀▀▀▀▀▀     </span> <span className="k">Uptime  </span> <span className="v">16 projects and counting</span></>,
           <><span className="p">               </span> <span className="k">GPU     </span> <span className="v">yours — the island runs on it</span></>,
         );
       case "sudo":

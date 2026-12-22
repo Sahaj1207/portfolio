@@ -42,7 +42,7 @@ export default function OpengraphImage() {
           Software engineer · AI-native apps, desktop tools &amp; mobile
         </div>
         <div style={{ fontSize: 24, marginTop: 40, color: "#8796ad", fontFamily: "sans-serif" }}>
-          FLOAT · PIE · VERITY · MotherTongue Books · HARIKA
+          Unstack · FLOAT · Arzi · HARIKA · PIE
         </div>
       </div>
     ),

@@ -7,20 +7,20 @@ import { SkillIsland } from "@/components/SkillIsland";
 import { TryDemo } from "@/components/TryDemo";
 import { FloatDemo } from "@/components/demos/FloatDemo";
 import { Terminal } from "@/components/Terminal";
-import { education, experience, recognition } from "@/content/journey";
+import { education, experience, openSource, recognition } from "@/content/journey";
 import { type Project, alsoBuilt, hackathonBuilds, internshipWork, mainWork, projects, timeline } from "@/content/projects";
 import { site } from "@/content/site";
 
-const flagships = ["float", "harika", "vayucast"].map((s) => projects.find((p) => p.slug === s)!);
+const flagships = ["unstack", "float", "harika", "vayucast"].map((s) => projects.find((p) => p.slug === s)!);
 
 /**
- * FLOAT and the Meta hackathon span the row; other cards are halves. A hackathon card with
+ * FLOAT, Unstack and the event-led hackathons span the row; other cards are halves. A hackathon card with
  * an `event` leads with the event, with the project underneath.
  */
-function WorkCard({ p }: { p: Project }) {
-  const wide = p.slug === "float" || !!p.event;
+function WorkCard({ p, third = false }: { p: Project; third?: boolean }) {
+  const wide = p.slug === "float" || p.slug === "unstack" || !!p.event;
   return (
-    <ProjectCard slug={p.slug} name={p.name} className={`work-card${wide ? " wide" : ""}${p.event ? " event" : ""}`}>
+    <ProjectCard slug={p.slug} name={p.name} className={`work-card${wide ? " wide" : third ? " third" : ""}${p.event ? " event" : ""}`}>
       {p.event ? (
         <div className="card-event">
           <p className="card-meta">{p.event.detail}</p>
@@ -136,7 +136,7 @@ export default function Home() {
             </h3>
           </div>
           <div className="work-grid">
-            {hackathonBuilds.map((p) => <WorkCard key={p.slug} p={p} />)}
+            {hackathonBuilds.map((p, i) => <WorkCard key={p.slug} p={p} third={i > 2} />)}
           </div>
         </div>
       </section>
@@ -201,6 +201,10 @@ export default function Home() {
               <h3 className="journey-label">Experience</h3>
               <ul className="entries">
                 {experience.map((e) => <JourneyEntry key={e.title + e.place} e={e} />)}
+              </ul>
+              <h3 className="journey-label">Open source</h3>
+              <ul className="entries">
+                {openSource.map((e) => <JourneyEntry key={e.title} e={e} />)}
               </ul>
               <h3 className="journey-label">Education</h3>
               <ul className="entries">

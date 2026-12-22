@@ -14,6 +14,9 @@ export const REPO_NAMES: Record<string, string> = {
   vayucast: "VayuCast",
   "mothertongue-books": "MotherTongue Books",
   crumb: "Crumb",
+  arzi: "Arzi",
+  "decision-guard": "Decision Guard",
+  "not-on-the-list": "Not On The List",
   "ResumePilot-AI": "ResumePilot AI",
   "aurelis-estates": "Aurelis Estates",
 };

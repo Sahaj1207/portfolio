@@ -15,6 +15,25 @@ export const experience: Entry[] = [
   },
 ];
 
+/** Merged pull requests to other people's projects. */
+export const openSource: Entry[] = [
+  {
+    kicker: "Merged · Dec 2026",
+    title: "databrickslabs/dqx",
+    place: "Databricks Labs' data-quality framework",
+    detail: "Length limits from data contracts are now validated before they reach the generated SQL.",
+    href: "https://github.com/databrickslabs/dqx/pull/1846",
+  },
+  {
+    kicker: "Merged · Dec 2026",
+    title: "SANTHAN-KUMAR/kllm",
+    place: "Runs open models on free Kaggle GPUs",
+    detail: "Added machine-readable status output that can't leak keys or tunnel addresses.",
+    href: "https://github.com/SANTHAN-KUMAR/kllm/pull/19",
+  },
+  { kicker: "Contributor", title: "Social Winter of Code 2027", place: "Open-source program" },
+];
+
 export const education: Entry[] = [
   {
     kicker: "2025 – 2029 · 2nd year",
@@ -26,14 +45,23 @@ export const education: Entry[] = [
 
 export const recognition: Entry[] = [
   {
+    kicker: "Top 500 finalist · team of 3",
+    title: "Scaler x Wispr Flow: India Runs on Voice",
+    place: "Arzi",
+    detail: "Selected for the in-person grand finale on 13 December 2026.",
+    href: "/work/arzi",
+  },
+  {
     kicker: "Finalist · team of 3",
     title: "Makers Conclave 2026",
     place: "NIAT",
     detail: "Presented a low-cost water monitoring and management system, with Wi-Fi sensors that gather every reading in one place.",
   },
-  { kicker: "Built", title: "Meta Global AI Developer Hackathon", place: "MotherTongue Books", href: "/work/mothertongue-books" },
   { kicker: "Built", title: "Razorpay AI Buildathon 2026", place: "VERITY", href: "/work/verity" },
-  { kicker: "Building now", title: "PayPal AI Hackathon 2026", place: "Crumb", href: "/work/crumb" },
+  { kicker: "Built", title: "PayPal AI Hackathon 2026", place: "Crumb", href: "/work/crumb" },
+  { kicker: "Built", title: "Atlassian Codegeist 2026", place: "Decision Guard", href: "/work/decision-guard" },
+  { kicker: "Built", title: "Reddit Game of the Day", place: "Not On The List", href: "/work/not-on-the-list" },
+  { kicker: "Built", title: "Meta Global AI Developer Hackathon", place: "MotherTongue Books", href: "/work/mothertongue-books" },
   { kicker: "Participant", title: "Smart India Hackathon 2025", place: "University round, SGU" },
 ];
 
@@ -54,15 +82,15 @@ export const skillAreas: SkillArea[] = [
     mark: "AI",
     tint: ["#7c5cff", "#c56bff"],
     items: [
-      { name: "LLM applications", used: ["harika", "crumb", "mothertongue-books"] },
+      { name: "LLM applications", used: ["harika", "arzi", "crumb", "mothertongue-books"] },
       { name: "Multi-agent pipelines", used: ["mothertongue-books"] },
       { name: "Prompt engineering", used: ["mothertongue-books", "crumb", "harika"] },
-      { name: "Tool calling & MCP", used: ["crumb", "harika"] },
+      { name: "Tool calling & MCP", used: ["crumb", "harika", "decision-guard"] },
       { name: "Embeddings & semantic search", used: ["harika"] },
       { name: "Vision models", used: ["crumb", "mothertongue-books"] },
       { name: "Gemini", used: ["crumb", "verity"] },
       { name: "Groq / Ollama", used: ["harika"] },
-      { name: "Speech (TTS, STT)", used: ["mothertongue-books", "harika"] },
+      { name: "Speech (TTS, STT)", used: ["arzi", "mothertongue-books", "harika"] },
     ],
   },
   {
@@ -82,9 +110,12 @@ export const skillAreas: SkillArea[] = [
     tint: ["#17a36b", "#00c2a8"],
     items: [
       { name: "Python", used: ["harika", "vayucast", "verity", "mothertongue-books"] },
+      { name: "Node.js & Express", used: ["arzi", "unstack"] },
       { name: "FastAPI", used: ["harika", "vayucast", "verity"] },
       { name: "Pydantic", used: ["harika"] },
       { name: "SQL & PostgreSQL", used: ["crumb"] },
+      { name: "SQLite", used: ["arzi"] },
+      { name: "Redis", used: ["not-on-the-list"] },
       { name: "Supabase", used: ["mothertongue-books"] },
       { name: "REST APIs", used: ["harika", "vayucast", "verity", "crumb"] },
       { name: "Webhooks", used: ["crumb"] },
@@ -120,8 +151,9 @@ export const skillAreas: SkillArea[] = [
     mark: "WEB",
     tint: ["#f2a93b", "#ff6b3d"],
     items: [
-      { name: "TypeScript", used: ["float", "crumb", "pie", SITE] },
-      { name: "React", used: ["float", "harika", "mothertongue-books"] },
+      { name: "TypeScript", used: ["float", "crumb", "pie", "not-on-the-list", SITE] },
+      { name: "React", used: ["float", "arzi", "harika", "not-on-the-list"] },
+      { name: "Three.js", used: ["unstack"] },
       { name: "Next.js", used: ["crumb", SITE] },
       { name: "WebGL / GLSL", used: [SITE] },
       { name: "Web Audio", used: [SITE] },
@@ -135,7 +167,7 @@ export const skillAreas: SkillArea[] = [
     items: [
       { name: "Git & GitHub", used: [SITE] },
       { name: "GitHub Actions", used: ["vayucast"] },
-      { name: "Docker", used: ["vayucast"] },
+      { name: "Docker", used: ["vayucast", "arzi"] },
       { name: "Vercel", used: ["crumb", SITE] },
       { name: "pytest", used: ["verity", "vayucast"] },
       { name: "Jest", used: ["pie"] },

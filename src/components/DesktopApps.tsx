@@ -249,7 +249,7 @@ export function About() {
         <div><dt>Made by</dt><dd>{site.name}</dd></div>
         <div><dt>Engine</dt><dd>Next.js · raw WebGL2 · Web Audio</dd></div>
         <div><dt>Processor</dt><dd>One human, coffee-cooled</dd></div>
-        <div><dt>Memory</dt><dd>11 side projects and counting</dd></div>
+        <div><dt>Memory</dt><dd>16 side projects and counting</dd></div>
         <div><dt>Uptime</dt><dd>{uptime}</dd></div>
       </dl>
       <a className="pill-link" href="https://github.com/Sahaj1207/portfolio" target="_blank" rel="noreferrer">

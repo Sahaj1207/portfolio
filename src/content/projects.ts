@@ -43,7 +43,7 @@ export const projects: Project[] = [
     year: "2026",
     stack: ["Tauri", "Rust", "React", "TypeScript", "Vite"],
     highlights: [
-      { value: "v3.1", label: "shipped releases, with a changelog" },
+      { value: "v3.2", label: "shipped releases, with a changelog" },
       { value: "4", label: "island states: pill, orb, banner, expanded" },
       { value: "Ctrl+Alt+V", label: "clipboard history anywhere" },
     ],
@@ -59,6 +59,7 @@ export const projects: Project[] = [
       "Tauri shell with a Rust backend for Windows system integration.",
       "React + TypeScript front end built with Vite, rendering the island and its state machine.",
       "Later releases added focus sessions, quick notes, mic mute, earbud battery and clipboard superpowers with pinned snippets.",
+      "Version 3 added a Settings window, daily local backups, search inside documents, and glass that turns light or dark with whatever is behind it.",
     ],
     decisions: [
       {
@@ -71,8 +72,57 @@ export const projects: Project[] = [
       },
     ],
     role: "Solo — design, Rust/Tauri backend and React front end.",
-    links: [{ label: "Source on GitHub", href: "https://github.com/Sahaj1207/FLOAT" }],
+    links: [
+      { label: "Download for Windows", href: "https://github.com/Sahaj1207/FLOAT/releases/latest" },
+      { label: "Source on GitHub", href: "https://github.com/Sahaj1207/FLOAT" },
+    ],
     pending: ["RAM/CPU footprint, binary size, startup time", "download or user count", "30–90 s screen recording"],
+  },
+  {
+    slug: "unstack",
+    name: "Unstack",
+    tagline: "Paste a link. Watch the website come apart in 3D.",
+    summary: "Photographs any public website layer by layer, bursts it apart in 3D, and hands you each part's fonts, colours, spacing and working code.",
+    year: "2026",
+    stack: ["Three.js", "Node.js", "Playwright", "JavaScript", "Vercel"],
+    highlights: [
+      { value: "3D", label: "every layer of a page, pulled apart" },
+      { value: "4", label: "ways to copy a part: HTML, React, Tailwind, CSS" },
+      { value: "0", label: "AI calls or API keys: parts are found by rule" },
+    ],
+    problem:
+      "When a website looks great, it's hard to see how it was put together. Developer tools show thousands of nested elements, not the handful of parts a designer would name, and copying one part out rarely gives you something that works.",
+    approach: [
+      "Paste a link and the page is opened in Chromium, frozen, measured and photographed layer by layer. The layers then burst apart on a 3D stage you can spin, zoom and click.",
+      "Every part comes with working code as HTML, React, Tailwind or CSS, hover effects included. The site's colours, type, spacing and corners can be copied as CSS variables.",
+      "Playground: open any part as real code, click any piece, and change its words, colours, corners and spacing before copying your version.",
+      "Mashup: collect parts from different sites, arrange them into one page, burst that apart in 3D too, and download it as a single HTML file.",
+      "If a site draws a Three.js scene, the real scene is copied and can be burst into its objects.",
+      "It also lists the page's animations with a Play button, and the frameworks and tools the site was built with.",
+    ],
+    architecture: [
+      "Playwright drives Chromium. Scripts inside the page find the parts by rule, measure them, and copy their structure, styles and hover states.",
+      "The 3D capture listens on the hook Three.js provides for its own developer tools, then packs every visible mesh's shape, position, colour and texture into one binary file for the viewer.",
+      "All 3D work shares one deadline. If a heavy scene jams the browser, a fresh one reopens the page with 3D drawing switched off, so the rest of the page can still be taken apart.",
+      "Online, captures run one at a time on a serverless Chromium. A visitor whose connection drops rejoins the same capture instead of starting again.",
+    ],
+    decisions: [
+      {
+        title: "Rules, not a model",
+        body: "Everything comes from what the browser already receives, so there is no AI bill and no key to set up.",
+      },
+      {
+        title: "Trust nothing on the page",
+        body: "Every request a page makes is checked, and private or internal addresses are refused. Copied code is rebuilt from a list of allowed tags, attributes and styles, so a stranger's script can't come along.",
+      },
+      {
+        title: "Structure, not content",
+        body: "Photos, logos and long texts become placeholders in copied code, and 3D models can be viewed but not downloaded, because they belong to the site.",
+      },
+    ],
+    role: "Solo — capture engine, 3D viewer, code export and interface.",
+    links: [{ label: "Try it live", href: "https://unstack-bay.vercel.app" }],
+    pending: ["public source link (the repo is private)", "screen recording"],
   },
   {
     slug: "pie",
@@ -160,53 +210,6 @@ export const projects: Project[] = [
     pending: ["benchmark accuracy results", "real vs synthetic data statement", "team/role detail"],
   },
   {
-    slug: "mothertongue-books",
-    name: "MotherTongue Books",
-    tagline: "Picture books written in a child's own language — not translated.",
-    summary: "A team of AI agents plans, writes, checks, illustrates and reads aloud original children's books in eight languages.",
-    year: "2026",
-    context: "Meta Global AI Developer Hackathon · Indie Dev track · Oct 27 – Nov 4, 2026",
-    group: "hackathon",
-    event: { name: "Meta Global AI Developer Hackathon", detail: "Indie Dev track · Oct 27 – Nov 4, 2026" },
-    stack: ["React", "Vite", "Supabase", "Python", "Meta Model API", "Modal"],
-    highlights: [
-      { value: "8", label: "languages, from Telugu to Basque" },
-      { value: "≈ $0.35", label: "per illustrated 8-page book" },
-      { value: "Tap", label: "any object in a picture to learn its word" },
-    ],
-    problem:
-      "Children learn to read best in their mother tongue, but most of the world's languages have very few children's books.",
-    approach: [
-      "A parent or teacher describes a story or picks a folk tale. A topic check runs first and explains clearly when something is blocked.",
-      "A planner fixes characters' looks and gives each page one event; a writer composes directly in the target language, using native speakers' saved corrections.",
-      "Reading-level and safety reviewers can send pages back; an illustrator draws each page and a picture checker rejects flawed images.",
-      "A word finder makes objects tappable for vocabulary, and pages are read aloud with checked text-to-speech.",
-    ],
-    architecture: [
-      "Muse Spark for planning, writing, reading level and vision checks; Muse Spark Open on Baseten as the safety gate.",
-      "Muse Image for illustrations with FLUX.1 schnell as fallback; SAM 3.1 to locate tappable objects.",
-      "Meta MMS text-to-speech on Modal, each page verified by speech-to-text.",
-      "Every model call recorded, which is how the per-book cost is measured.",
-    ],
-    decisions: [
-      {
-        title: "Write natively, never translate",
-        body: "Stories are composed in the language itself, so idiom and rhythm belong to that language rather than to English.",
-      },
-      {
-        title: "Adults stay in the loop",
-        body: "Every book starts as a private draft that an adult reviews, fixes, redraws and only then publishes.",
-      },
-    ],
-    role: "Built during the hackathon; all code written in the event window.",
-    links: [
-      { label: "Live", href: "https://mothertongue-books.vercel.app" },
-      { label: "3-minute demo", href: "https://youtu.be/VkYc4fTJgp0" },
-      { label: "Source on GitHub", href: "https://github.com/Sahaj1207/mothertongue-books" },
-    ],
-    pending: ["placement (if any)", "Devpost link", "confirm solo vs team"],
-  },
-  {
     slug: "harika",
     name: "HARIKA",
     fullName: "Human-Aware Responsive Intelligent Kernel Anima",
@@ -217,7 +220,7 @@ export const projects: Project[] = [
     status: "building",
     stack: ["Python", "FastAPI", "Tauri", "React", "TypeScript", "Groq / Ollama"],
     highlights: [
-      { value: "Ctrl+Shift+Space", label: "ask from anywhere; it lives in the tray" },
+      { value: "280/280", label: "scripted conversations passed, across 8 areas" },
       { value: "Memory", label: "short-term, episodic, facts and patterns" },
       { value: "Your yes", label: "before anything is sent on your behalf" },
     ],
@@ -231,10 +234,11 @@ export const projects: Project[] = [
       "“Continue this chat” reads the visible conversation in WhatsApp, Telegram or Teams and drafts a reply. Nothing is sent without an explicit yes.",
     ],
     architecture: [
-      "Tauri desktop app bundling the React interface with a standalone build of the Python backend, so installing it needs no Python or Node.",
+      "Tauri desktop app bundling the React interface with a standalone build of the Python backend, so installing it needs no Python or Node. Installed copies update themselves.",
+      "An Activity page lists everything HARIKA did and whether it needed your yes.",
       "FastAPI backend with versioned v1 routes for chat, memory, planning, agents, tools, voice, vision and privacy.",
       "Agents with an orchestrator, scheduler, state machine and recovery; a tool registry with permissions and a process verifier.",
-      "Thinks with Groq in the cloud (fast and free) or a local model through Ollama (private and offline). Keys are stored in Windows Credential Manager.",
+      "Thinks with Groq, Gemini or Claude in the cloud, or a local model through Ollama (private and offline), and falls back to another connected service if one is down. Keys are stored in Windows Credential Manager.",
     ],
     decisions: [
       {
@@ -247,8 +251,11 @@ export const projects: Project[] = [
       },
     ],
     role: "Solo — architecture, Python backend, agents and desktop app.",
-    links: [{ label: "Source on GitHub", href: "https://github.com/Sahaj1207/HARIKA-Human-Aware-Responsive-Intelligent-Kernel-Anima" }],
-    pending: ["demo video", "public release"],
+    links: [
+      { label: "Early version for Windows", href: "https://github.com/Sahaj1207/HARIKA-Human-Aware-Responsive-Intelligent-Kernel-Anima/releases/latest" },
+      { label: "Source on GitHub", href: "https://github.com/Sahaj1207/HARIKA-Human-Aware-Responsive-Intelligent-Kernel-Anima" },
+    ],
+    pending: ["demo video"],
   },
   {
     slug: "vayucast",
@@ -258,7 +265,7 @@ export const projects: Project[] = [
     year: "2026",
     stack: ["Python", "XGBoost", "SHAP", "FastAPI", "Streamlit", "MLflow", "GitHub Actions"],
     highlights: [
-      { value: "±15.8", label: "AQI average error, one day ahead" },
+      { value: "±16", label: "AQI average error, one day ahead" },
       { value: "78%", label: "of days in the right AQI category" },
       { value: "16–28%", label: "better than “same as today”, days 1–3" },
     ],
@@ -268,7 +275,7 @@ export const projects: Project[] = [
       "Four years of hourly pollution and weather for Belagavi, Kolhapur, Pune, Mumbai, Bengaluru, Hyderabad, Kurnool, Lucknow and Delhi, combined into daily rows with the official CPCB AQI method.",
       "Data checks first: it detects and repairs a nationwide sensor glitch where every city reads near zero on the same days.",
       "54 engineered features: lags, rolling statistics, the target day's forecast weather, a cyclical calendar and Diwali proximity.",
-      "Honest evaluation: time-based cross-validation, a locked test year (Nov 2025 – Oct 2026) and baselines. A built-in demo shows how a shuffled split would overstate accuracy (12.1 vs the true 15.8).",
+      "Honest evaluation: time-based cross-validation, a held-out test year and baselines. A built-in demo shows how a shuffled split would overstate accuracy (an error of about 12, when the honest figure is 15).",
       "Every forecast comes with a likely range (quantile XGBoost) and its reasons (SHAP): wind, rain, today's level, Diwali.",
     ],
     architecture: [
@@ -284,7 +291,7 @@ export const projects: Project[] = [
       },
       {
         title: "Say how wrong it is",
-        body: "The 80% ranges actually cover 73–76% of days. That's stated openly, with conformal calibration as the planned fix.",
+        body: "The 80% ranges actually cover 72–75% of days on the test year. That's stated openly, with conformal calibration as the planned fix.",
       },
     ],
     role: "Solo — data, modelling, API, dashboard and automation.",
@@ -293,6 +300,134 @@ export const projects: Project[] = [
       { label: "Source on GitHub", href: "https://github.com/Sahaj1207/vayucast" },
     ],
     pending: [],
+  },
+  {
+    slug: "arzi",
+    name: "Arzi",
+    tagline: "Speak your legal problem. Get a document reviewed by an advocate.",
+    summary: "A voice-first tool that turns a spoken problem into a legal notice or affidavit, reviewed by an advocate and read back for spoken consent.",
+    year: "2026",
+    context: "Scaler x Wispr Flow “India Runs on Voice” · Top 500 finalist",
+    group: "hackathon",
+    event: { name: "Scaler x Wispr Flow: India Runs on Voice", detail: "In-person grand finale · team of 3 · Dec 13, 2026" },
+    stack: ["React", "Node.js", "Express", "SQLite", "Docker", "Sarvam AI"],
+    highlights: [
+      { value: "5", label: "languages by voice, 18 more in beta" },
+      { value: "288", label: "automated tests, unit to end-to-end" },
+      { value: "0", label: "requests to outside hosts in private mode" },
+    ],
+    problem:
+      "Someone owed a deposit or a salary often needs a formal legal notice, but it has to be written in English, in legal language, by someone they may not know how to reach.",
+    approach: [
+      "People tell the story in Hindi, Marathi, English, Telugu or Kannada, or a mix. Arzi asks follow-up questions by voice and confirms every name, amount and date.",
+      "It drafts a formal notice or affidavit, which an advocate or notary claims from a queue, edits, approves or sends back with a note.",
+      "The approved document is read back point by point in the person's own language, and their spoken consent is recorded.",
+      "Problems that need a lawyer become a case summary instead. Violence, threats or online fraud stop the interview and show the right helpline.",
+    ],
+    architecture: [
+      "React client and an Express server with SQLite, sharing one rules package for questions, parsing and templates.",
+      "Speech falls back from Sarvam to Groq to the browser, or runs privately on a local engine (AI4Bharat IndicConformer and Moonshine).",
+      "A review desk with atomic claims, version checks on every edit and an append-only audit trail.",
+      "One docker compose command starts everything with no keys.",
+    ],
+    decisions: [
+      {
+        title: "AI suggests, the person confirms",
+        body: "Values taken from speech are read back before use, the notice comes from a fixed template, and nothing is final until an advocate approves it.",
+      },
+      {
+        title: "No lawyer marketplace",
+        body: "Cases go to a neutral queue with no ratings, rankings or recommendations, following Bar Council of India rules.",
+      },
+    ],
+    role: "Team lead, team of 3. Prototype, not legal advice.",
+    links: [
+      { label: "Live demo", href: "https://arzi-2p1d.onrender.com" },
+      { label: "Demo video", href: "https://youtu.be/8Nf_zM0pxQ0" },
+      { label: "Source on GitHub", href: "https://github.com/Sahaj1207/arzi" },
+    ],
+    pending: [],
+  },
+  {
+    slug: "decision-guard",
+    name: "Decision Guard",
+    tagline: "Your team already decided. Jira remembers.",
+    summary: "An Atlassian app that checks Jira work items against the decisions a team recorded in Confluence, and flags the ones that contradict them.",
+    year: "2026",
+    context: "Codegeist 2026 · Atlassian Forge",
+    group: "hackathon",
+    stack: ["Atlassian Forge", "JavaScript", "Forge LLM (Claude)", "Rovo"],
+    highlights: [
+      { value: "Quote", label: "the exact line that breaks the decision" },
+      { value: "0", label: "external services; data stays in Forge" },
+    ],
+    problem:
+      "Teams write decisions in meeting notes, then weeks later a work item quietly goes against one and nobody notices until review, or production.",
+    approach: [
+      "It reads the native decisions teams already record in Confluence, so there is nothing to configure.",
+      "Each conflict shows in the Jira sidebar with the quote, the reason, a one-line fix and a link to the meeting notes. The assignee and reporter are alerted.",
+      "A Rovo agent answers in chat: check a plan before it's filed, find what was decided, or audit a project's open work.",
+    ],
+    architecture: [
+      "An index of Confluence decisions, kept fresh by page events and an hourly rescan.",
+      "A keyword pre-filter picks the few relevant decisions, so unrelated work items never reach the AI.",
+      "Claude, through Forge's built-in LLM, judges the rest with a forced tool call. Results are cached by a fingerprint of the input.",
+    ],
+    decisions: [
+      {
+        title: "Permissions first",
+        body: "Decision text is only shown to people who can open its Confluence page. Alerts link to the decision and never copy it.",
+      },
+      {
+        title: "Flag less, but be right",
+        body: "Only clear contradictions at 70% certainty or more are shown, and a newer decision overrides an older one.",
+      },
+    ],
+    role: "Solo — built for Codegeist 2026.",
+    links: [{ label: "Source on GitHub", href: "https://github.com/Sahaj1207/decision-guard" }],
+    pending: ["demo video", "Marketplace link", "placement (if any)"],
+  },
+  {
+    slug: "not-on-the-list",
+    name: "Not On The List",
+    tagline: "Work the door. Crack the guest-list rule.",
+    summary: "A daily deduction game on Reddit: let guests in or turn them away until you can prove the club owner's secret rule.",
+    year: "2026",
+    context: "Reddit Game of the Day hackathon",
+    group: "hackathon",
+    stack: ["React", "TypeScript", "Devvit", "Hono", "Redis"],
+    highlights: [
+      { value: "Daily", label: "a new puzzle, generated every night" },
+      { value: "1,728", label: "possible guests, every rule checked in code" },
+    ],
+    problem:
+      "Generated puzzles are easy to make and hard to make fair: some can be guessed, and others can't be solved from the clues given.",
+    approach: [
+      "Sixteen guests queue up. Swipe them in or turn them away, learn from each answer, then prove the rule on six more.",
+      "Difficulty climbs through the week, from one plain rule on Monday to a joined, negated rule on Saturday.",
+      "Streaks, leaderboards and a spoiler-free result to share, all inside the Reddit post.",
+    ],
+    architecture: [
+      "React client inside a Reddit post; Hono server with Redis for plays, streaks and leaderboards.",
+      "One shared game engine: the client plays it and the server replays the same moves before a score counts.",
+      "A scheduled job posts each night's puzzle.",
+    ],
+    decisions: [
+      {
+        title: "Fairness is computed",
+        body: "Every possible rule is enumerated, and each guest is chosen to split the theories still in play roughly in half.",
+      },
+      {
+        title: "No lucky passes",
+        body: "The six test guests are picked to catch any theory that gets at least 10% of guests wrong.",
+      },
+    ],
+    role: "Solo — game design, puzzle engine, client and server.",
+    links: [
+      { label: "Demo video", href: "https://youtube.com/shorts/czjWz2wGlUQ" },
+      { label: "Source on GitHub", href: "https://github.com/Sahaj1207/not-on-the-list" },
+    ],
+    pending: ["public subreddit link", "placement (if any)"],
   },
   {
     slug: "crumb",
@@ -334,9 +469,57 @@ export const projects: Project[] = [
     role: "Built for the PayPal AI Hackathon 2026. PayPal sandbox only; no real money moves.",
     links: [
       { label: "Live demo", href: "https://crumb-lyart.vercel.app" },
+      { label: "Demo video", href: "https://youtu.be/1eq4joiran8" },
+      { label: "Devpost", href: "https://devpost.com/software/crumb-bygxu2" },
       { label: "Source on GitHub", href: "https://github.com/Sahaj1207/crumb" },
     ],
-    pending: ["demo video", "placement (if any)"],
+    pending: ["placement (if any)"],
+  },
+  {
+    slug: "mothertongue-books",
+    name: "MotherTongue Books",
+    tagline: "Picture books written in a child's own language — not translated.",
+    summary: "A team of AI agents plans, writes, checks, illustrates and reads aloud original children's books in eight languages.",
+    year: "2026",
+    context: "Meta Global AI Developer Hackathon",
+    group: "hackathon",
+    stack: ["React", "Vite", "Supabase", "Python", "Meta Model API", "Modal"],
+    highlights: [
+      { value: "8", label: "languages, from Telugu to Basque" },
+      { value: "≈ $0.35", label: "per illustrated 8-page book" },
+      { value: "Tap", label: "any object in a picture to learn its word" },
+    ],
+    problem:
+      "Children learn to read best in their mother tongue, but most of the world's languages have very few children's books.",
+    approach: [
+      "A parent or teacher describes a story or picks a folk tale. A topic check runs first and explains clearly when something is blocked.",
+      "A planner fixes characters' looks and gives each page one event; a writer composes directly in the target language, using native speakers' saved corrections.",
+      "Reading-level and safety reviewers can send pages back; an illustrator draws each page and a picture checker rejects flawed images.",
+      "A word finder makes objects tappable for vocabulary, and pages are read aloud with checked text-to-speech.",
+    ],
+    architecture: [
+      "Muse Spark for planning, writing, reading level and vision checks; Muse Spark Open on Baseten as the safety gate.",
+      "Muse Image for illustrations with FLUX.1 schnell as fallback; SAM 3.1 to locate tappable objects.",
+      "Meta MMS text-to-speech on Modal, each page verified by speech-to-text.",
+      "Every model call recorded, which is how the per-book cost is measured.",
+    ],
+    decisions: [
+      {
+        title: "Write natively, never translate",
+        body: "Stories are composed in the language itself, so idiom and rhythm belong to that language rather than to English.",
+      },
+      {
+        title: "Adults stay in the loop",
+        body: "Every book starts as a private draft that an adult reviews, fixes, redraws and only then publishes.",
+      },
+    ],
+    role: "Built during the hackathon; all code written in the event window.",
+    links: [
+      { label: "Live", href: "https://mothertongue-books.vercel.app" },
+      { label: "3-minute demo", href: "https://youtu.be/VkYc4fTJgp0" },
+      { label: "Source on GitHub", href: "https://github.com/Sahaj1207/mothertongue-books" },
+    ],
+    pending: ["placement (if any)", "Devpost link", "confirm solo vs team"],
   },
   {
     slug: "photoproof",
@@ -381,7 +564,7 @@ export const projects: Project[] = [
   },
 ];
 
-/** Main work, then internship work, then hackathon builds (the Meta hackathon first). */
+/** Main work, then internship work, then hackathon builds (the ones that lead with their event first). */
 export const mainWork = projects.filter((p) => !p.group);
 export const internshipWork = projects.filter((p) => p.group === "internship");
 export const hackathonBuilds = projects
@@ -389,6 +572,7 @@ export const hackathonBuilds = projects
   .sort((a, b) => Number(!!b.event) - Number(!!a.event));
 
 export const alsoBuilt: { name: string; what: string; href: string; live?: string }[] = [
+  { name: "Meridian Hospital", what: "Hospital booking platform with double-booking protection in Postgres and an admin console", href: "https://github.com/Sahaj1207/meridian-hospital" },
   { name: "ReconIQ", what: "Cybersecurity investigation platform with ATT&CK mapping", href: "https://github.com/Sahaj1207/ReconIQ", live: "https://reconiq.vercel.app" },
   { name: "Aurelis Estates", what: "Luxury real-estate site with GSAP and Lenis motion", href: "https://github.com/Sahaj1207/aurelis-estates", live: "https://aurelis-estates.vercel.app" },
   { name: "ResumePilot AI", what: "ATS resume analyser and career assistant on Gemini", href: "https://github.com/Sahaj1207/ResumePilot-AI", live: "https://resumepilot-ai-f6qrpmmgnz9tqqgtdgdeq5.streamlit.app/" },
@@ -401,6 +585,7 @@ export const timeline: { date: string; title: string; detail: string }[] = [
   { date: "Sep 2026", title: "Aurelis Estates", detail: "A luxury real-estate site with GSAP and Lenis motion." },
   { date: "Oct–Nov 2026", title: "MotherTongue Books", detail: "Meta Global AI Developer Hackathon." },
   { date: "Nov 2026", title: "VayuCast & Crumb", detail: "An ML forecasting system, and the PayPal AI Hackathon." },
+  { date: "Dec 2026", title: "Arzi, Not On The List, Decision Guard & Unstack", detail: "An in-person hackathon finale, a Reddit game, an Atlassian app, and websites in 3D. First open-source pull requests merged." },
 ];
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);

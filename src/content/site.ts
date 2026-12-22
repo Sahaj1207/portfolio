@@ -14,5 +14,5 @@ export const site = {
     /** Public contact email, shown in contact, the terminal and the desktop. */
     email: "sahaj12407@gmail.com" as string | null,
   },
-  stack: ["TypeScript", "Python", "Rust", "React", "React Native", "Tauri", "FastAPI", "Supabase"],
+  stack: ["TypeScript", "Python", "Rust", "React", "Node.js", "React Native", "Tauri", "FastAPI", "Supabase"],
 } as const;
