@@ -12,6 +12,7 @@ import github from "@/content/github.json";
 export const REPO_NAMES: Record<string, string> = {
   "HARIKA-Human-Aware-Responsive-Intelligent-Kernel-Anima": "HARIKA",
   vayucast: "VayuCast",
+  unstack: "Unstack",
   "mothertongue-books": "MotherTongue Books",
   crumb: "Crumb",
   arzi: "Arzi",

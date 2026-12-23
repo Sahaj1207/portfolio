@@ -2195,6 +2195,12 @@ html[data-theme="light"] .inline-demo { box-shadow: 0 20px 60px #2a201014; }
 .menubar-nav a:hover { background: #ffffff0d; }
 html[data-theme="light"] .menubar-nav a:hover { background: #0000000d; }
 .hero-nav { display: none; }
+/* Narrower windows have no room for these links beside the docked island, which has the same
+   ones: they show only while the island is around the name, and fade as it docks. */
+@media (max-width: 1040px) {
+  .menubar-nav { opacity: calc(1 - var(--nav-reveal, 1)); }
+  html:not([data-hero="on"]) .menubar-nav { visibility: hidden; }
+}
 @media (max-width: 860px) {
   .hero { position: relative; }
   html[data-hero="on"] .hero-nav { display: flex; position: absolute; top: 14px; left: calc(var(--gutter) - 12px); }
