@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { openSystemMenu, toggleNotices } from "@/components/System";
@@ -9,7 +10,7 @@ import { useActiveSlot } from "@/lib/useActiveSlot";
 
 /**
  * The OS menu bar, either side of the island: the sahaj.os menu and the focused app on the
- * left; the desktop switch, light/dark and the clock (notification centre) on the right.
+ * left (or, on the page, its sections); the desktop switch, light/dark and the clock (notification centre) on the right.
  */
 
 
@@ -48,7 +49,15 @@ export function MenuBar() {
           <span className="menubar-logo" aria-hidden="true" />
           sahaj<em>.os</em>
         </button>
-        {desktop && <strong className="menubar-app">{focused ? APPS[focused].name : "Finder"}</strong>}
+        {desktop ? (
+          <strong className="menubar-app">{focused ? APPS[focused].name : "Finder"}</strong>
+        ) : (
+          <nav className="menubar-nav" aria-label="Sections">
+            <Link href="/#work">Work</Link>
+            <Link href="/#about">About</Link>
+            <Link href="/#contact">Contact</Link>
+          </nav>
+        )}
       </div>
       <div className="menubar-tray">
         <button
@@ -58,7 +67,7 @@ export function MenuBar() {
           onClick={() => (desktop ? exitDesktop() : enterDesktop("welcome"))}
           title={desktop ? "Back to the page" : "Open the sahaj.os desktop"}
         >
-          {desktop ? "page" : "desktop"}
+          {desktop ? "← Exit desktop" : "desktop"}
         </button>
         <ThemeToggle className="menubar-theme" />
         <button type="button" className="menubar-clock" data-notices-toggle onClick={toggleNotices} aria-label="Notification centre">

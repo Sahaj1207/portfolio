@@ -2,7 +2,7 @@
 
 import { type PointerEvent as ReactPointerEvent, useEffect, useRef, useState } from "react";
 import vayucast from "@/content/vayucast.json";
-import { APPS, type AppId, type Win, closeApp, focusApp, openApp } from "@/lib/desktop";
+import { APPS, type AppId, type Win, closeApp, exitDesktop, focusApp, openApp } from "@/lib/desktop";
 import { haptic } from "@/lib/haptics";
 
 /**
@@ -91,7 +91,10 @@ export function PhoneHome() {
           </li>
         ))}
       </ul>
-      <p className="phone-hint">Tap the island for Control Centre</p>
+      <div className="phone-hint">
+        <button type="button" className="phone-exit" onClick={exitDesktop}>← Back to the portfolio</button>
+        <p>Tap the island for Control Centre</p>
+      </div>
       <nav className="phone-dock" aria-label="Favourites">
         {DOCK.map((app) => (
           <AppIcon key={app} app={app} />

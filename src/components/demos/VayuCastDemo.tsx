@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import data from "@/content/vayucast.json";
+import { AQI_BANDS as BANDS, AQI_CITIES, aqiBand as band } from "@/lib/aqi";
 import { haptic } from "@/lib/haptics";
 
 /**
@@ -12,18 +13,7 @@ import { haptic } from "@/lib/haptics";
 
 type City = { madeFrom: string; days: { date: string; aqi: number; low: number; high: number }[]; drivers: [string, number][] };
 const cities = data.cities as unknown as Record<string, City>;
-const ORDER = ["belagavi", "kolhapur", "pune", "mumbai", "bengaluru", "hyderabad", "kurnool", "lucknow", "delhi"].filter((c) => cities[c]);
-
-/** CPCB AQI categories, with text colours that keep contrast on each chip. */
-const BANDS = [
-  { max: 50, name: "Good", bg: "#55a84f", ink: "#0b1a09" },
-  { max: 100, name: "Satisfactory", bg: "#a3c853", ink: "#142007" },
-  { max: 200, name: "Moderate", bg: "#f6dd3b", ink: "#2a2400" },
-  { max: 300, name: "Poor", bg: "#f29c33", ink: "#2b1600" },
-  { max: 400, name: "Very poor", bg: "#e93f33", ink: "#ffffff" },
-  { max: 500, name: "Severe", bg: "#af2d24", ink: "#ffffff" },
-];
-const band = (aqi: number) => BANDS.find((b) => aqi <= b.max) ?? BANDS[BANDS.length - 1];
+const ORDER = AQI_CITIES.filter((c) => cities[c]);
 
 const DRIVER: Record<string, string> = {
   aqi_1d_ago: "Yesterday's AQI",

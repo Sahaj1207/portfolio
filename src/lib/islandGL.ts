@@ -39,6 +39,7 @@ precision highp float;
 
 uniform vec2 uRes;            // canvas size, CSS px
 uniform float uDpr;
+uniform float uShadow;         // drop shadow strength
 uniform vec4 uBox[${MAX_SHAPES}];   // cx, cy, half-w, half-h (CSS px, y down)
 uniform float uRad[${MAX_SHAPES}];
 uniform int uCount;
@@ -101,7 +102,7 @@ void main() {
 
   // Soft drop shadow below the island.
   float ds = scene(p - vec2(0.0, 7.0)).x;
-  float shadow = 0.55 * exp(-max(ds, 0.0) / 14.0) * step(0.0, d);
+  float shadow = uShadow * exp(-max(ds, 0.0) / 14.0) * step(0.0, d);
 
   float aa = max(fwidth(d), 0.5 / uDpr);
   float body = 1.0 - smoothstep(-aa, aa, d);
@@ -161,7 +162,7 @@ function compile(gl: WebGL2RenderingContext, type: number, src: string) {
 
 export class IslandRenderer {
   private gl: WebGL2RenderingContext;
-  private loc: Record<"res" | "dpr" | "box" | "rad" | "count" | "k" | "pointer" | "pull" | "ripple", WebGLUniformLocation | null>;
+  private loc: Record<"res" | "dpr" | "shadow" | "box" | "rad" | "count" | "k" | "pointer" | "pull" | "ripple", WebGLUniformLocation | null>;
   private box = new Float32Array(MAX_SHAPES * 4);
   private rad = new Float32Array(MAX_SHAPES);
   private ks = new Float32Array(MAX_SHAPES);
@@ -191,6 +192,7 @@ export class IslandRenderer {
     this.loc = {
       res: gl.getUniformLocation(prog, "uRes"),
       dpr: gl.getUniformLocation(prog, "uDpr"),
+      shadow: gl.getUniformLocation(prog, "uShadow"),
       box: gl.getUniformLocation(prog, "uBox"),
       rad: gl.getUniformLocation(prog, "uRad"),
       count: gl.getUniformLocation(prog, "uCount"),
@@ -200,6 +202,9 @@ export class IslandRenderer {
       ripple: gl.getUniformLocation(prog, "uRipple"),
     };
   }
+
+  /** Drop shadow strength: a black shadow this deep reads as a smudge on the light theme. */
+  shadow = 0.55;
 
   /** Sizes the drawing buffer; DPR is clamped (default 2) to bound fill cost. */
   resize(cssWidth: number, cssHeight: number, maxDpr = 2) {
@@ -222,6 +227,7 @@ export class IslandRenderer {
     }
     gl.uniform2f(loc.res, this.width, this.height);
     gl.uniform1f(loc.dpr, this.dpr);
+    gl.uniform1f(loc.shadow, this.shadow);
     gl.uniform4fv(loc.box, this.box);
     gl.uniform1fv(loc.rad, this.rad);
     gl.uniform1i(loc.count, n);

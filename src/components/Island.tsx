@@ -11,8 +11,10 @@ import { toggleNotices } from "@/components/System";
 import { hackathonBuilds, internshipWork, mainWork } from "@/content/projects";
 import { openPalette } from "@/components/Palette";
 import { type Activity, useActivity } from "@/lib/islandBus";
+import { useShortcut } from "@/lib/shortcut";
 import { useMotionPaused } from "@/lib/motion";
 import { haptic } from "@/lib/haptics";
+import { useTheme } from "@/lib/theme";
 import { fallBackToPlain, useViewMode } from "@/lib/viewMode";
 
 /**
@@ -92,6 +94,7 @@ const TOP = 14;
 /** Canvas around the island, CSS px. Wide enough for the widest state plus FLOAT's media bubble. */
 const CANVAS = { w: 760, h: 150 };
 const BUBBLE_R = 22;
+const SHADOW = { dark: 0.55, light: 0.2 };
 
 export function Island() {
   const pathname = usePathname();
@@ -163,6 +166,7 @@ export function Island() {
       : slotView === "float-media"
         ? FLOAT_CYCLE[floatStep].view
         : slotView;
+  const shortcut = useShortcut();
   const caseTitle = slotEl?.dataset.islandTitle ?? "";
   const notice = activity?.kind === "notify" ? activity : null;
 
@@ -371,6 +375,7 @@ export function Island() {
         return;
       }
       renderer.current = r;
+      r.shadow = SHADOW[document.documentElement.dataset.theme === "light" ? "light" : "dark"];
       size();
       root.dataset.islandGl = "on";
       setGlReady(true);
@@ -394,6 +399,13 @@ export function Island() {
     };
   }, [mode, paint]);
 
+  const theme = useTheme();
+  useEffect(() => {
+    if (!renderer.current) return;
+    renderer.current.shadow = SHADOW[theme];
+    paint();
+  }, [theme, paint]);
+
   // Home hero: the island drops down and wraps the name, then docks into the nav pill as
   // you scroll. Geometry comes from a cached page-space rect plus scrollY — no per-frame
   // layout reads.
@@ -415,10 +427,12 @@ export function Island() {
       const vw = window.innerWidth;
       const padX = Math.min(34, vw * 0.05);
       const padY = Math.min(18, vw * 0.035);
+      // The line box is tight, so the "g" and "j" hang below it: give the slab room for them.
+      const drop = r.height * 0.12;
       // Keep the slab on screen, with a small margin.
       const left = Math.max(8, r.left - padX);
       const right = Math.min(vw - 8, r.right + padX);
-      rect = { x: left, y: r.top + window.scrollY - padY, w: right - left, h: r.height + 2 * padY };
+      rect = { x: left, y: r.top + window.scrollY - padY, w: right - left, h: r.height + 2 * padY + drop };
     };
     const smooth = (a: number, b: number, x: number) => {
       const t = Math.min(Math.max((x - a) / (b - a), 0), 1);
@@ -525,6 +539,9 @@ export function Island() {
       // Only show the bubble where there is room beside the banner.
       const roomForBubble = window.innerWidth / 2 + w.target / 2 + 2 * BUBBLE_R + 40 < window.innerWidth;
       bubble.target = view === "float-banner" && roomForBubble ? 1 : 0;
+      // The hero slab docks to this size. If the view changes after scrolling has stopped,
+      // nothing else would tell it, and it would stay at the old width behind the new content.
+      retargetHeroRef.current?.();
       if (snap || reduced) {
         for (const s of [w, h, gw, gh, bubble]) s.snap();
         paint();
@@ -568,7 +585,7 @@ export function Island() {
     if (!measured.current) return;
     measure();
     retarget();
-  }, [view, caseTitle, notice?.title, notice?.body, measure, retarget]);
+  }, [view, caseTitle, shortcut, notice?.title, notice?.body, measure, retarget]);
 
   // FLOAT chapter: cycle through FLOAT's states while the section is on screen.
   useEffect(() => {
@@ -677,7 +694,7 @@ export function Island() {
             <i aria-hidden="true" />
           </button>
           <button type="button" className="island-search" onClick={openPalette} aria-label="Open command palette (Ctrl or Command + K)">
-            <kbd>⌘K</kbd>
+            <kbd>{shortcut}</kbd>
           </button>
         </div>,
         false,
