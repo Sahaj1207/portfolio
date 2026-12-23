@@ -57,6 +57,7 @@ export function Palette({ hasResume }: { hasResume: boolean }) {
       ["work", "Work", "projects selected"],
       ["float", "FLOAT chapter", "dynamic island windows"],
       ["portrait", "Code portrait", "particles photo who made this"],
+      ["github", "GitHub activity", "contributions commits calendar graph"],
       ["timeline", "Where I've been", "experience education internship antmark open source hackathons recognition makers conclave"],
       ["about", "About & terminal", "shell bio"],
       ["contact", "Contact", "email reach hire"],

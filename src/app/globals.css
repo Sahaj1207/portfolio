@@ -2214,3 +2214,31 @@ html[data-theme="light"] .menubar-nav a:hover { background: #0000000d; }
 }
 html[data-hero="on"] .menubar::before { opacity: var(--nav-reveal, 1); }
 html[data-desktop="on"] .menubar::before, .menubar[data-stage="dark"]::before { display: none; }
+
+/* ── GitHub contributions ─────────────────────────────────────── */
+
+.contrib { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); gap: clamp(28px, 4vw, 56px); align-items: center; }
+.contrib-facts { margin: 0; display: grid; gap: 18px; }
+.contrib-facts div { display: flex; flex-direction: column-reverse; }
+.contrib-facts dd { margin: 0; font: 400 40px/1.05 var(--serif); font-variant-numeric: lining-nums; }
+.contrib-facts dt { margin-top: 4px; font-size: 15px; color: var(--ink-mute); }
+.contrib-card { padding: clamp(18px, 2.4vw, 30px); border-radius: var(--radius); background: var(--bg-raised); border: 1px solid var(--line); }
+.contrib-grid { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: clamp(2px, 0.35vw, 5px); }
+.contrib-week { display: grid; grid-template-columns: minmax(0, 1fr); gap: inherit; align-content: start; min-width: 0; }
+.contrib-month { height: 20px; font-size: 13px; line-height: 1; white-space: nowrap; color: var(--ink-mute); }
+.contrib-week i, .contrib-key i { display: block; aspect-ratio: 1; border-radius: 22%; background: color-mix(in srgb, var(--accent) var(--fill, 9%), var(--bg-raised)); }
+.contrib [data-level="1"] { --fill: 32%; }
+.contrib [data-level="2"] { --fill: 55%; }
+.contrib [data-level="3"] { --fill: 78%; }
+.contrib [data-level="4"] { --fill: 100%; }
+.contrib-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; margin-top: 20px; font-size: 14px; }
+.contrib-foot a { color: var(--accent); text-decoration: none; }
+.contrib-foot a:hover { text-decoration: underline; }
+.contrib-key { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--ink-mute); }
+.contrib-key i { width: 12px; }
+@media (max-width: 900px) {
+  .contrib { grid-template-columns: minmax(0, 1fr); }
+  .contrib-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
+  .contrib-facts dd { font-size: 32px; }
+  .contrib-facts dt { font-size: 14px; line-height: 1.35; }
+}

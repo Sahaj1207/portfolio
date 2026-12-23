@@ -5,10 +5,12 @@ import { Activity } from "@/components/Activity";
 import { SkillIsland } from "@/components/SkillIsland";
 import { FloatDemo } from "@/components/demos/FloatDemo";
 import { Terminal } from "@/components/Terminal";
+import { Contributions } from "@/components/Contributions";
 import { type CardSize, WorkCard } from "@/components/WorkCard";
 import { education, experience, openSource, recognition } from "@/content/journey";
 import { alsoBuilt, internshipWork, projects } from "@/content/projects";
 import { site } from "@/content/site";
+import { fetchContributions, savedContributions } from "@/lib/contributions";
 
 const pick = (...slugs: string[]) => slugs.map((s) => projects.find((p) => p.slug === s)!);
 const flagships = pick("unstack", "float", "harika", "vayucast");
@@ -39,7 +41,9 @@ const personJsonLd = {
   knowsAbout: site.stack,
 };
 
-export default function Home() {
+export default async function Home() {
+  // Read once at build; the browser then asks /api/contributions for anything newer.
+  const contributions = await fetchContributions({ cache: "force-cache" }).catch(savedContributions);
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
@@ -154,12 +158,22 @@ export default function Home() {
               </p>
               <p className="portrait-note">
                 This portrait is drawn from tens of thousands of tokens of the code that renders this page — keep scrolling and the code turns into the photo.{" "}
-                <a href="#timeline">Skip animation</a>
+                <a href="#github">Skip animation</a>
               </p>
             </div>
           </div>
         </div>
         <PortraitParticles />
+      </section>
+
+      {/* 4b · GitHub */}
+      <section id="github" className="chapter" data-island-slot="github" aria-labelledby="github-title">
+        <div className="wrap">
+          <div className="chapter-head">
+            <h2 id="github-title" className="headline group-title">Lately on GitHub</h2>
+          </div>
+          <Contributions initial={contributions} profile={site.links.github} />
+        </div>
       </section>
 
       {/* 5 · Where I've been: experience, education, recognition */}

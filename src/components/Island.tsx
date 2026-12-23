@@ -70,6 +70,7 @@ const ACTIVITY_VIEW: Record<Activity["kind"], View> = {
 const SLOT_VIEW: Record<string, View> = {
   hero: "nav",
   contact: "nav",
+  github: "nav",
   work: "work",
   float: "float-media",
   portrait: "portrait",
