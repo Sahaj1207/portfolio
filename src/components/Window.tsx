@@ -5,6 +5,7 @@ import type React from "react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { showActivity } from "@/lib/islandBus";
 import { haptic } from "@/lib/haptics";
+import { useShortcut } from "@/lib/shortcut";
 
 /**
  * An OS window over the page, grown from the island at the top. Red closes, yellow
@@ -12,6 +13,7 @@ import { haptic } from "@/lib/haptics";
  * and returns to where it was.
  */
 export function Window({ title, slug, children }: { title: string; slug: string; children: ReactNode }) {
+  const shortcut = useShortcut();
   const router = useRouter();
   const [leaving, setLeaving] = useState<null | "close" | "minimise">(null);
   const panel = useRef<HTMLDivElement>(null);
@@ -42,7 +44,7 @@ export function Window({ title, slug, children }: { title: string; slug: string;
     if (leaving) return;
     setLeaving(how);
     haptic("light");
-    if (how === "minimise") showActivity({ kind: "notify", title: "Minimised", body: `${title} — tap ⌘K to reopen` }, "window", 3200);
+    if (how === "minimise") showActivity({ kind: "notify", title: "Minimised", body: `${title} — ${shortcut} to reopen` }, "window", 3200);
     setTimeout(() => router.back(), how === "minimise" ? 380 : 260);
   };
 

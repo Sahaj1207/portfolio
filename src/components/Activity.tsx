@@ -37,7 +37,6 @@ export function Activity() {
   if (!recent.length) return null;
   return (
     <p className="activity">
-      <span className="live-dot" aria-hidden="true" />
       <span className="activity-label">Recently pushed</span>
       {recent.map((r, i) => (
         <span key={r.repo}>

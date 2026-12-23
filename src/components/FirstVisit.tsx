@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { enterDesktop, isDesktopOn } from "@/lib/desktop";
 import { haptic } from "@/lib/haptics";
+import { useShortcut } from "@/lib/shortcut";
 
 /**
  * Asks a first-time visitor how they'd like to look around: read the portfolio, or boot the
@@ -15,6 +16,7 @@ const KEY = "sahaj:welcomed";
 
 export function FirstVisit() {
   const pathname = usePathname();
+  const shortcut = useShortcut();
   const [open, setOpen] = useState(false);
   const first = useRef<HTMLButtonElement>(null);
 
@@ -74,7 +76,7 @@ export function FirstVisit() {
             <span>Windows, a dock and live demos of the projects. Best on a laptop.</span>
           </button>
         </div>
-        <p className="welcome-foot">You can switch any time from the menu bar, ⌘K or the terminal.</p>
+        <p className="welcome-foot">You can switch any time from the menu bar, {shortcut} or the terminal.</p>
       </div>
     </div>
   );

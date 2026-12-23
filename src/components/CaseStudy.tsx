@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ProjectShot } from "@/components/ProjectShot";
 import { TryDemo } from "@/components/TryDemo";
 import { type Project, hackathonBuilds, internshipWork, mainWork } from "@/content/projects";
 
@@ -17,7 +18,7 @@ export function CaseStudy({ p, inWindow = false }: { p: Project; inWindow?: bool
   return (
     <article className={inWindow ? "case case-in-window" : "wrap case"} data-island-slot="case" data-island-title={p.name}>
       <header className="case-hero">
-        {!inWindow && <Link href="/#work" className="case-back">← All work</Link>}
+        {!inWindow && <Link href="/work" className="case-back">← All work</Link>}
         <p className="eyebrow">
           {p.status === "building" && <span className="live-dot" aria-hidden="true" />}
           {p.context ?? p.year}
@@ -38,6 +39,17 @@ export function CaseStudy({ p, inWindow = false }: { p: Project; inWindow?: bool
           ))}
         </div>
       </header>
+
+      {p.shots && (
+        <div className="case-shots">
+          {p.shots.map((s, k) => (
+            <figure key={k} className={k === 0 ? "lead" : undefined}>
+              <ProjectShot shot={s} />
+              {s.caption && <figcaption>{s.caption}</figcaption>}
+            </figure>
+          ))}
+        </div>
+      )}
 
       <div className="case-body">
         <section className="case-section">

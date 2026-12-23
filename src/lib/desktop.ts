@@ -8,7 +8,7 @@ import { transition } from "@/lib/sound";
  * Desktop mode: the page becomes a desktop with a dock and real windows you can drag,
  * resize, snap, minimise and stack. Off by default, so the page stays the professional
  * view; the menu bar, the palette, the right-click menu or `startx` turn it on. The layout
- * survives a reload in the same tab.
+ * survives a reload in the same tab; opening the site afresh shows the page.
  */
 
 export type AppId =
@@ -78,6 +78,9 @@ function set(next: Partial<DesktopState>) {
 function restore() {
   if (restored) return;
   restored = true;
+  // Opening the site afresh always starts on the page; a reload or the back button keeps the desktop.
+  const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+  if (nav?.type === "navigate") return;
   try {
     const saved = JSON.parse(sessionStorage.getItem(KEY) ?? "null") as Pick<DesktopState, "on" | "windows"> | null;
     if (!saved?.on) return;

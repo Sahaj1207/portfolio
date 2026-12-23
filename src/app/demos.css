@@ -395,7 +395,9 @@ html[data-theme="light"] .lasso { border-color: #2d55c899; background: #2d55c814
 .phone-app span { white-space: nowrap; }
 .phone-app .dock-icon { width: 60px; height: 60px; border-radius: 15px; transition: transform 0.25s var(--spring); }
 .phone-app:active .dock-icon { transform: scale(0.9); }
-.phone-hint { grid-row: 4; justify-self: center; margin-bottom: 14px; font: 500 12px/1 var(--sans); color: var(--ink-mute); }
+.phone-hint { grid-row: 4; justify-self: center; display: grid; justify-items: center; gap: 10px; margin-bottom: 14px; font: 500 12px/1 var(--sans); color: var(--ink-mute); }
+.phone-exit { appearance: none; border: 0; border-radius: 999px; padding: 12px 18px; background: #ffffff1a; color: var(--ink); font: 600 14px/1 var(--sans); cursor: pointer; }
+html[data-theme="light"] .phone-exit { background: #0000000f; }
 .phone-dock {
   grid-row: 5; display: grid; grid-template-columns: repeat(4, 62px); justify-content: space-between;
   padding: 14px 16px; margin: 0 -10px; border-radius: 32px;

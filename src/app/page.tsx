@@ -2,56 +2,20 @@ import Link from "next/link";
 import { ContactLinks, hasResume } from "@/components/ContactLinks";
 import { PortraitParticles } from "@/components/PortraitParticles";
 import { Activity } from "@/components/Activity";
-import { ProjectCard } from "@/components/ProjectCard";
 import { SkillIsland } from "@/components/SkillIsland";
-import { TryDemo } from "@/components/TryDemo";
 import { FloatDemo } from "@/components/demos/FloatDemo";
 import { Terminal } from "@/components/Terminal";
+import { type CardSize, WorkCard } from "@/components/WorkCard";
 import { education, experience, openSource, recognition } from "@/content/journey";
-import { type Project, alsoBuilt, hackathonBuilds, internshipWork, mainWork, projects, timeline } from "@/content/projects";
+import { alsoBuilt, internshipWork, projects } from "@/content/projects";
 import { site } from "@/content/site";
 
-const flagships = ["unstack", "float", "harika", "vayucast"].map((s) => projects.find((p) => p.slug === s)!);
-
-/**
- * FLOAT, Unstack and the event-led hackathons span the row; other cards are halves. A hackathon card with
- * an `event` leads with the event, with the project underneath.
- */
-function WorkCard({ p, third = false }: { p: Project; third?: boolean }) {
-  const wide = p.slug === "float" || p.slug === "unstack" || !!p.event;
-  return (
-    <ProjectCard slug={p.slug} name={p.name} className={`work-card${wide ? " wide" : third ? " third" : ""}${p.event ? " event" : ""}`}>
-      {p.event ? (
-        <div className="card-event">
-          <p className="card-meta">{p.event.detail}</p>
-          <p className="event-name">{p.event.name}</p>
-        </div>
-      ) : (
-        <p className="card-meta">
-          {p.status === "building" && <span className="live-dot" aria-hidden="true" />}
-          {p.context ?? p.stack.slice(0, 3).join(" · ")}
-        </p>
-      )}
-      <div className="card-head">
-        <h3>{p.name}</h3>
-        {p.fullName && <p className="full-name">{p.fullName}</p>}
-        <p className="tagline">{p.tagline}</p>
-      </div>
-      <div className="stat-row">
-        {p.highlights.slice(0, wide ? 3 : 2).map((h) => (
-          <div className="stat" key={h.label}>
-            <strong>{h.value}</strong>
-            <span>{h.label}</span>
-          </div>
-        ))}
-      </div>
-      <div className="card-actions">
-        <span className="more">Read the case study <i aria-hidden="true">→</i></span>
-        <TryDemo slug={p.slug} small />
-      </div>
-    </ProjectCard>
-  );
-}
+const pick = (...slugs: string[]) => slugs.map((s) => projects.find((p) => p.slug === s)!);
+const flagships = pick("unstack", "float", "harika", "vayucast");
+/** The hackathon builds shown here; the rest are on /work. */
+const featuredHackathons = pick("arzi", "crumb", "mothertongue-books");
+/** Card sizes on this page; anything not listed is a half. */
+const SIZE: Partial<Record<string, CardSize>> = { unstack: "wide", float: "wide", pie: "large", photoproof: "third", arzi: "wide" };
 
 function JourneyEntry({ e }: { e: (typeof recognition)[number] }) {
   const body = (
@@ -82,6 +46,12 @@ export default function Home() {
 
       {/* 1 · Hero — everything a reviewer needs, before any animation */}
       <section className="hero" data-island-slot="hero" aria-labelledby="hero-title">
+        {/* Phones have no menu bar, and the island is still around the name: page links until it docks. */}
+        <nav className="hero-nav" aria-label="Sections">
+          <a href="#work">Work</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
         <div className="wrap hero-grid">
           <div className="hero-copy">
             <p className="eyebrow">a software engineer</p>
@@ -118,7 +88,7 @@ export default function Home() {
             </h2>
           </div>
           <div className="work-grid">
-            {mainWork.map((p) => <WorkCard key={p.slug} p={p} />)}
+            {flagships.map((p) => <WorkCard key={p.slug} p={p} size={SIZE[p.slug]} />)}
           </div>
           <div className="chapter-head group-head">
             <p className="eyebrow">internship</p>
@@ -127,7 +97,7 @@ export default function Home() {
             </h3>
           </div>
           <div className="work-grid">
-            {internshipWork.map((p) => <WorkCard key={p.slug} p={p} />)}
+            {internshipWork.map((p) => <WorkCard key={p.slug} p={p} size={SIZE[p.slug]} />)}
           </div>
           <div className="chapter-head group-head">
             <p className="eyebrow">made against the clock</p>
@@ -136,8 +106,11 @@ export default function Home() {
             </h3>
           </div>
           <div className="work-grid">
-            {hackathonBuilds.map((p, i) => <WorkCard key={p.slug} p={p} third={i > 2} />)}
+            {featuredHackathons.map((p) => <WorkCard key={p.slug} p={p} size={SIZE[p.slug]} />)}
           </div>
+          <p className="all-work-link">
+            <Link className="pill-link" href="/work">See all {projects.length + alsoBuilt.length} projects <span aria-hidden="true">→</span></Link>
+          </p>
         </div>
       </section>
 
@@ -212,34 +185,12 @@ export default function Home() {
               </ul>
             </div>
             <div className="journey-col">
-              <h3 className="journey-label">Recognition &amp; hackathons</h3>
+              <h3 className="journey-label">Recognition</h3>
               <ul className="entries">
                 {recognition.map((e) => <JourneyEntry key={e.title} e={e} />)}
               </ul>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* 5b · The year, in order */}
-      <section className="chapter year" aria-labelledby="year-title">
-        <div className="wrap">
-          <div className="chapter-head">
-            <p className="eyebrow">the year, in order</p>
-            <h2 id="year-title" className="headline group-title">A <em>busy</em> year.</h2>
-          </div>
-          <ol className="timeline">
-            {timeline.map((t) => (
-              <li key={t.title}>
-                <time>{t.date}</time>
-                <span className="node" aria-hidden="true" />
-                <div>
-                  <h3>{t.title}</h3>
-                  <p>{t.detail}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 
@@ -259,28 +210,6 @@ export default function Home() {
           </div>
           <SkillIsland />
           <Terminal hasResume={hasResume} />
-        </div>
-      </section>
-
-      {/* Also built */}
-      <section className="chapter" aria-labelledby="also-title">
-        <div className="wrap">
-          <div className="chapter-head">
-            <p className="eyebrow">and a few more</p>
-            <h2 id="also-title" className="headline group-title">Smaller builds.</h2>
-          </div>
-          <ul className="also">
-            {alsoBuilt.map((a) => (
-              <li key={a.name}>
-                <strong>{a.name}</strong>
-                <p>{a.what}</p>
-                <div className="row">
-                  {a.live && <a href={a.live}>Live</a>}
-                  <a href={a.href}>Code</a>
-                </div>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 

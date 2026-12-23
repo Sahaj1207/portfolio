@@ -6,6 +6,11 @@
 export type Highlight = { value: string; label: string };
 export type Decision = { title: string; body: string };
 export type Link = { label: string; href: string };
+/** A real picture of the project. "forecast" draws VayuCast's latest forecast from its own data. */
+export type Shot =
+  | { kind: "image"; src: string; w: number; h: number; alt: string; caption?: string; /** CSS object-position when cropped */ focus?: string }
+  | { kind: "video"; src: string; poster: string; alt: string; caption?: string }
+  | { kind: "forecast"; caption?: string };
 
 export type Project = {
   slug: string;
@@ -17,7 +22,7 @@ export type Project = {
   summary: string;
   /** Internship and hackathon work are listed in their own groups below the main work. */
   group?: "internship" | "hackathon";
-  /** For hackathon builds where the event leads the card: the event, then its track. */
+  /** The hackathon a build was made for, and how it went; shown above the project's name. */
   event?: { name: string; detail: string };
   /** Shown with a live dot while the project is still being built. */
   status?: "building";
@@ -31,6 +36,8 @@ export type Project = {
   decisions: Decision[];
   role: string;
   links: Link[];
+  /** The first leads the project's card; the case study shows all of them. */
+  shots?: Shot[];
   pending: string[];
 };
 
@@ -75,6 +82,11 @@ export const projects: Project[] = [
     links: [
       { label: "Download for Windows", href: "https://github.com/Sahaj1207/FLOAT/releases/latest" },
       { label: "Source on GitHub", href: "https://github.com/Sahaj1207/FLOAT" },
+    ],
+    shots: [
+      { kind: "image", src: "/shots/float.webp", w: 1200, h: 883, alt: "FLOAT open on Windows: the music player, and the control panel with Wi-Fi, Bluetooth, volume and brightness", caption: "The player and the control panel. Demo content." },
+      { kind: "image", src: "/shots/float-search.webp", w: 1440, h: 640, alt: "FLOAT's search working out 15% of 80", caption: "Search that also does quick sums." },
+      { kind: "image", src: "/shots/float-tasks.webp", w: 1440, h: 640, alt: "FLOAT's task list", caption: "Tasks, one tab away." },
     ],
     pending: ["RAM/CPU footprint, binary size, startup time", "download or user count", "30–90 s screen recording"],
   },
@@ -122,6 +134,9 @@ export const projects: Project[] = [
     ],
     role: "Solo — capture engine, 3D viewer, code export and interface.",
     links: [{ label: "Try it live", href: "https://unstack-bay.vercel.app" }],
+    shots: [
+      { kind: "video", src: "/shots/unstack.mp4", poster: "/shots/unstack.webp", alt: "A kite shop website bursting apart into labelled 3D layers in Unstack", caption: "Unstack taking its sample site apart." },
+    ],
     pending: ["public source link (the repo is private)", "screen recording"],
   },
   {
@@ -163,6 +178,9 @@ export const projects: Project[] = [
     ],
     role: "Built as an intern at Antmark: the app, native modules and the C++ engine.",
     links: [{ label: "Source on GitHub", href: "https://github.com/Sahaj1207/PIE" }],
+    shots: [
+      { kind: "image", src: "/shots/pie.webp", w: 1000, h: 1098, alt: "Before and after: PIE erases one line from a chalkboard menu and rebuilds the texture behind it", caption: "One menu line erased, with the chalkboard texture rebuilt on the phone." },
+    ],
     pending: ["phone screen recording", "performance numbers (open/edit/save times, app size)"],
   },
   {
@@ -206,6 +224,9 @@ export const projects: Project[] = [
     links: [
       { label: "Live demo", href: "https://verity-4rky.onrender.com" },
       { label: "Source on GitHub", href: "https://github.com/Sahaj1207/VERITY" },
+    ],
+    shots: [
+      { kind: "image", src: "/shots/verity.webp", w: 1142, h: 515, alt: "VERITY's Command Center after running its 96-case synthetic benchmark", caption: "The Command Center after a run of the 96-case synthetic benchmark.", focus: "left top" },
     ],
     pending: ["benchmark accuracy results", "real vs synthetic data statement", "team/role detail"],
   },
@@ -255,6 +276,9 @@ export const projects: Project[] = [
       { label: "Early version for Windows", href: "https://github.com/Sahaj1207/HARIKA-Human-Aware-Responsive-Intelligent-Kernel-Anima/releases/latest" },
       { label: "Source on GitHub", href: "https://github.com/Sahaj1207/HARIKA-Human-Aware-Responsive-Intelligent-Kernel-Anima" },
     ],
+    shots: [
+      { kind: "image", src: "/shots/harika.webp", w: 944, h: 531, alt: "HARIKA drafting a reply to a chat and asking before it sends anything", caption: "From the scripted demo on this site: it drafts the reply, and waits for your yes." },
+    ],
     pending: ["demo video"],
   },
   {
@@ -299,6 +323,9 @@ export const projects: Project[] = [
       { label: "Live dashboard", href: "https://vayucast.streamlit.app" },
       { label: "Source on GitHub", href: "https://github.com/Sahaj1207/vayucast" },
     ],
+    shots: [
+      { kind: "forecast", caption: "Next-day AQI for each city, from the latest forecast run." },
+    ],
     pending: [],
   },
   {
@@ -309,7 +336,7 @@ export const projects: Project[] = [
     year: "2026",
     context: "Scaler x Wispr Flow “India Runs on Voice” · Top 500 finalist",
     group: "hackathon",
-    event: { name: "Scaler x Wispr Flow: India Runs on Voice", detail: "In-person grand finale · team of 3 · Dec 13, 2026" },
+    event: { name: "Scaler x Wispr Flow: India Runs on Voice", detail: "Top 500 finalist" },
     stack: ["React", "Node.js", "Express", "SQLite", "Docker", "Sarvam AI"],
     highlights: [
       { value: "5", label: "languages by voice, 18 more in beta" },
@@ -345,6 +372,9 @@ export const projects: Project[] = [
       { label: "Live demo", href: "https://arzi-2p1d.onrender.com" },
       { label: "Demo video", href: "https://youtu.be/8Nf_zM0pxQ0" },
       { label: "Source on GitHub", href: "https://github.com/Sahaj1207/arzi" },
+    ],
+    shots: [
+      { kind: "image", src: "/shots/arzi.webp", w: 1060, h: 860, alt: "Three Arzi screens: speaking a problem in Kannada, choosing a language, and hearing the notice read back", caption: "Speak in your own language, then hear the notice read back." },
     ],
     pending: [],
   },
@@ -473,6 +503,9 @@ export const projects: Project[] = [
       { label: "Devpost", href: "https://devpost.com/software/crumb-bygxu2" },
       { label: "Source on GitHub", href: "https://github.com/Sahaj1207/crumb" },
     ],
+    shots: [
+      { kind: "image", src: "/shots/crumb.webp", w: 1055, h: 594, alt: "Crumb's home page: tonight's leftovers, a short walk away", caption: "The buyer's home page." },
+    ],
     pending: ["placement (if any)"],
   },
   {
@@ -519,6 +552,10 @@ export const projects: Project[] = [
       { label: "3-minute demo", href: "https://youtu.be/VkYc4fTJgp0" },
       { label: "Source on GitHub", href: "https://github.com/Sahaj1207/mothertongue-books" },
     ],
+    shots: [
+      { kind: "image", src: "/shots/mothertongue.webp", w: 1280, h: 740, alt: "MotherTongue Books home page with an illustrated story", caption: "The home page, with a book ready to read." },
+      { kind: "image", src: "/shots/mothertongue-reader.webp", w: 1280, h: 860, alt: "A Kannada folk tale open in the reader", caption: "The reader, open on a Kannada folk tale." },
+    ],
     pending: ["placement (if any)", "Devpost link", "confirm solo vs team"],
   },
   {
@@ -564,7 +601,7 @@ export const projects: Project[] = [
   },
 ];
 
-/** Main work, then internship work, then hackathon builds (the ones that lead with their event first). */
+/** Main work, then internship work, then hackathon builds (finalists first). */
 export const mainWork = projects.filter((p) => !p.group);
 export const internshipWork = projects.filter((p) => p.group === "internship");
 export const hackathonBuilds = projects

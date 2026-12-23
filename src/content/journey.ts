@@ -48,7 +48,7 @@ export const recognition: Entry[] = [
     kicker: "Top 500 finalist · team of 3",
     title: "Scaler x Wispr Flow: India Runs on Voice",
     place: "Arzi",
-    detail: "Selected for the in-person grand finale on 13 December 2026.",
+    detail: "Reached the in-person grand finale on 13 December 2026.",
     href: "/work/arzi",
   },
   {
@@ -57,11 +57,6 @@ export const recognition: Entry[] = [
     place: "NIAT",
     detail: "Presented a low-cost water monitoring and management system, with Wi-Fi sensors that gather every reading in one place.",
   },
-  { kicker: "Built", title: "Razorpay AI Buildathon 2026", place: "VERITY", href: "/work/verity" },
-  { kicker: "Built", title: "PayPal AI Hackathon 2026", place: "Crumb", href: "/work/crumb" },
-  { kicker: "Built", title: "Atlassian Codegeist 2026", place: "Decision Guard", href: "/work/decision-guard" },
-  { kicker: "Built", title: "Reddit Game of the Day", place: "Not On The List", href: "/work/not-on-the-list" },
-  { kicker: "Built", title: "Meta Global AI Developer Hackathon", place: "MotherTongue Books", href: "/work/mothertongue-books" },
   { kicker: "Participant", title: "Smart India Hackathon 2025", place: "University round, SGU" },
 ];
 
