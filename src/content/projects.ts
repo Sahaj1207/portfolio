@@ -374,7 +374,7 @@ export const projects: Project[] = [
       { label: "Source on GitHub", href: "https://github.com/Sahaj1207/arzi" },
     ],
     shots: [
-      { kind: "image", src: "/shots/arzi.webp", w: 1060, h: 860, alt: "Three Arzi screens: speaking a problem in Kannada, choosing a language, and hearing the notice read back", caption: "Speak in your own language, then hear the notice read back." },
+      { kind: "image", src: "/shots/arzi.webp", w: 1060, h: 860, alt: "Three Arzi screens: checking an amount it heard, the home screen with Tap to speak, and the finished notice read back point by point", caption: "It repeats what it heard, then reads the finished notice back. Sample case." },
     ],
     pending: [],
   },

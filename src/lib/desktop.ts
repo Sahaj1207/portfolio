@@ -13,7 +13,7 @@ import { transition } from "@/lib/sound";
 
 export type AppId =
   | "welcome" | "finder" | "terminal" | "photos" | "notes" | "contact" | "settings" | "about"
-  | "float" | "pie" | "harika" | "vayucast";
+  | "unstack" | "float" | "pie" | "harika" | "vayucast";
 /** Halves, quarters or the whole screen. */
 export type Snap = "left" | "right" | "max" | "tl" | "tr" | "bl" | "br" | null;
 
@@ -33,22 +33,29 @@ export type Win = {
 export type DesktopState = { on: boolean; windows: Win[]; mission: boolean; focused: AppId | null; booting: boolean };
 
 export const APPS: Record<AppId, { name: string; title: string; w: number; h: number }> = {
-  welcome: { name: "Welcome", title: "Welcome to sahaj.os", w: 760, h: 540 },
-  finder: { name: "Finder", title: "~/work", w: 860, h: 540 },
+  welcome: { name: "Welcome", title: "Welcome to sahaj.os", w: 760, h: 630 },
+  finder: { name: "Finder", title: "~/work", w: 890, h: 600 },
   terminal: { name: "Terminal", title: "~/sahaj — tmux", w: 820, h: 600 },
-  photos: { name: "Photos", title: "portrait.webp", w: 560, h: 640 },
+  photos: { name: "Photos", title: "Photos", w: 860, h: 620 },
   notes: { name: "Notes", title: "README.md", w: 640, h: 580 },
   contact: { name: "Contact", title: "Say hello", w: 460, h: 420 },
   settings: { name: "Settings", title: "System Settings", w: 560, h: 520 },
   about: { name: "About", title: "About sahaj.os", w: 420, h: 440 },
+  unstack: { name: "Unstack", title: "Unstack — pull a website apart", w: 890, h: 580 },
   float: { name: "FLOAT", title: "FLOAT — try the island", w: 860, h: 500 },
   pie: { name: "PIE", title: "PIE — edit the text in a photo", w: 900, h: 520 },
   harika: { name: "HARIKA", title: "HARIKA — ask it something", w: 900, h: 560 },
   vayucast: { name: "VayuCast", title: "VayuCast — tomorrow's air", w: 820, h: 620 },
 };
 
-/** Projects with a playable demo on the desktop, by project slug. */
+/**
+ * Projects whose "Try it live" on the page opens a demo on the desktop, by project slug. Unstack
+ * has a desktop demo too, but on the page its button goes to the real thing.
+ */
 export const DEMOS: Partial<Record<string, AppId>> = { float: "float", pie: "pie", harika: "harika", vayucast: "vayucast" };
+
+/** Everything playable on the desktop itself. */
+export const DESKTOP_DEMOS: typeof DEMOS = { unstack: "unstack", ...DEMOS };
 
 /** Top of the usable area (below the menu bar) and the room the dock takes at the bottom. */
 export const TOP = 64;

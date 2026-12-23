@@ -11,7 +11,7 @@ import { haptic } from "@/lib/haptics";
  * Apps open full screen, zooming out of their icon.
  */
 
-const GRID: AppId[] = ["welcome", "notes", "photos", "settings", "pie", "harika", "vayucast", "about"];
+const GRID: AppId[] = ["welcome", "notes", "photos", "settings", "unstack", "pie", "harika", "vayucast", "about"];
 const DOCK: AppId[] = ["finder", "terminal", "float", "contact"];
 
 function useClock() {

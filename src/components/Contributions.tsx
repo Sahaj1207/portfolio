@@ -1,6 +1,6 @@
 "use client";
 
-import { type KeyboardEvent, type PointerEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { type KeyboardEvent, type PointerEvent, type Ref, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
 import type { Day } from "@/lib/contributions";
 import { haptic } from "@/lib/haptics";
 import { clearActivity, showActivity } from "@/lib/islandBus";
@@ -10,18 +10,9 @@ const when = (iso: string, options: Intl.DateTimeFormatOptions) => new Date(`${i
 const plural = (n: number) => (n === 0 ? "No contributions" : `${n} contribution${n === 1 ? "" : "s"}`);
 const longDay = (iso: string) => when(iso, { weekday: "long", day: "numeric", month: "long" });
 
-/**
- * Six months of GitHub, played through the island: point at a day (or slide a finger, or use
- * the arrow keys) and the island shows it, while the squares around it lift.
- * Renders with the build's numbers, then swaps in fresher ones if there are any.
- */
-export function Contributions({ initial, profile }: { initial: Day[]; profile: string }) {
+/** The build's numbers, then fresher ones if there are any. */
+export function useContributions(initial: Day[]) {
   const [days, setDays] = useState(initial);
-  const [picked, setPicked] = useState<number | null>(null);
-  const pickedRef = useRef<number | null>(null);
-  const grid = useRef<HTMLDivElement>(null);
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-
   useEffect(() => {
     const ctl = new AbortController();
     fetch("/api/contributions", { signal: ctl.signal })
@@ -32,14 +23,25 @@ export function Contributions({ initial, profile }: { initial: Day[]; profile: s
       .catch(() => {});
     return () => ctl.abort();
   }, [initial]);
+  return days;
+}
 
-  const { total, active, best, weeks, months } = useMemo(() => {
+export type DayGridHandle = { pick: (i: number, hold?: number) => void };
+
+/**
+ * The squares, played through the island: point at a day (or slide a finger, or use the arrow
+ * keys) and the island shows it, while the squares around it lift.
+ */
+export function DayGrid({ days, ref }: { days: Day[]; ref?: Ref<DayGridHandle> }) {
+  const [picked, setPicked] = useState<number | null>(null);
+  const pickedRef = useRef<number | null>(null);
+  const grid = useRef<HTMLDivElement>(null);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  const { weeks, months } = useMemo(() => {
     const weeks = Array.from({ length: Math.ceil(days.length / 7) }, (_, i) => days.slice(i * 7, i * 7 + 7));
     return {
       weeks,
-      total: days.reduce((n, d) => n + d.count, 0),
-      active: days.filter((d) => d.count > 0).length,
-      best: days.reduce((a, d, i) => (d.count > days[a].count ? i : a), 0),
       // A month is named over the first column that starts in it, once there's room before the edge.
       months: weeks.map((w, i) => {
         const m = w[0].date.slice(0, 7);
@@ -72,6 +74,8 @@ export function Contributions({ initial, profile }: { initial: Day[]; profile: s
       OWNER,
     );
   };
+
+  useImperativeHandle(ref, () => ({ pick }));
 
   /** The day under the pointer, from the grid's own geometry, so gaps between squares count too. */
   const at = (e: PointerEvent) => {
@@ -117,46 +121,56 @@ export function Contributions({ initial, profile }: { initial: Day[]; profile: s
   const now = days[picked ?? days.length - 1];
 
   return (
+    <div
+      ref={grid}
+      className="contrib-grid"
+      data-active={picked !== null || undefined}
+      role="slider"
+      tabIndex={0}
+      aria-label="GitHub contributions by day. Use the arrow keys to move between days."
+      aria-valuemin={0}
+      aria-valuemax={days.length - 1}
+      aria-valuenow={picked ?? days.length - 1}
+      aria-valuetext={`${longDay(now.date)}: ${plural(now.count)}`}
+      onPointerMove={move}
+      onPointerDown={down}
+      onPointerUp={up}
+      onPointerCancel={clear}
+      onPointerLeave={(e) => e.pointerType === "mouse" && clear()}
+      onKeyDown={key}
+      onBlur={clear}
+    >
+      {weeks.map((w, c) => (
+        <div className="contrib-week" key={w[0].date}>
+          <span className="contrib-month">{months[c]}</span>
+          {w.map((d, r) => {
+            // Squares near the chosen day lift, falling off over two squares.
+            const near = picked === null ? 0 : Math.max(0, 1 - Math.hypot(c - col, r - row) / 2.4);
+            return <i key={d.date} data-level={d.level} data-picked={picked === c * 7 + r || undefined} style={near ? { transform: `scale(${(1 + 0.42 * near * near).toFixed(3)})` } : undefined} />;
+          })}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** The GitHub chapter: three numbers beside six months of squares. */
+export function Contributions({ initial, profile }: { initial: Day[]; profile: string }) {
+  const days = useContributions(initial);
+  const grid = useRef<DayGridHandle>(null);
+  const best = days.reduce((a, d, i) => (d.count > days[a].count ? i : a), 0);
+  return (
     <div className="contrib">
       <dl className="contrib-facts">
-        <div><dt>contributions in six months</dt><dd>{total}</dd></div>
-        <div><dt>days with a contribution</dt><dd>{active}</dd></div>
+        <div><dt>contributions in six months</dt><dd>{days.reduce((n, d) => n + d.count, 0)}</dd></div>
+        <div><dt>days with a contribution</dt><dd>{days.filter((d) => d.count > 0).length}</dd></div>
         <div>
-          <dt><button type="button" className="contrib-best" onClick={() => pick(best, 4000)}>on the busiest day, {when(days[best].date, { day: "numeric", month: "long" })}</button></dt>
+          <dt><button type="button" className="contrib-best" onClick={() => grid.current?.pick(best, 4000)}>on the busiest day, {when(days[best].date, { day: "numeric", month: "long" })}</button></dt>
           <dd>{days[best].count}</dd>
         </div>
       </dl>
       <div className="contrib-card">
-        <div
-          ref={grid}
-          className="contrib-grid"
-          data-active={picked !== null || undefined}
-          role="slider"
-          tabIndex={0}
-          aria-label="GitHub contributions by day. Use the arrow keys to move between days."
-          aria-valuemin={0}
-          aria-valuemax={days.length - 1}
-          aria-valuenow={picked ?? days.length - 1}
-          aria-valuetext={`${longDay(now.date)}: ${plural(now.count)}`}
-          onPointerMove={move}
-          onPointerDown={down}
-          onPointerUp={up}
-          onPointerCancel={clear}
-          onPointerLeave={(e) => e.pointerType === "mouse" && clear()}
-          onKeyDown={key}
-          onBlur={clear}
-        >
-          {weeks.map((w, c) => (
-            <div className="contrib-week" key={w[0].date}>
-              <span className="contrib-month">{months[c]}</span>
-              {w.map((d, r) => {
-                // Squares near the chosen day lift, falling off over two squares.
-                const near = picked === null ? 0 : Math.max(0, 1 - Math.hypot(c - col, r - row) / 2.4);
-                return <i key={d.date} data-level={d.level} data-picked={picked === c * 7 + r || undefined} style={near ? { transform: `scale(${(1 + 0.42 * near * near).toFixed(3)})` } : undefined} />;
-              })}
-            </div>
-          ))}
-        </div>
+        <DayGrid days={days} ref={grid} />
         <div className="contrib-foot">
           <a href={profile}>See my GitHub profile</a>
           <span className="contrib-key" aria-hidden="true">Less <i data-level={0} /><i data-level={1} /><i data-level={2} /><i data-level={3} /><i data-level={4} /> More</span>
