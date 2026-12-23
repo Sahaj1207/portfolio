@@ -1,16 +1,27 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import gitlog from "@/content/gitlog.json";
-import { alsoBuilt, projects, timeline } from "@/content/projects";
+import { ProjectShot } from "@/components/ProjectShot";
+import { type Project, alsoBuilt, projects, timeline } from "@/content/projects";
 import { site } from "@/content/site";
 import { haptic, setHapticsOn, useHapticsOn, useHapticsSupported } from "@/lib/haptics";
 import { setMotionPaused, useMotionPaused } from "@/lib/motion";
 import { setViewMode, useViewMode } from "@/lib/viewMode";
 import { WALLPAPERS, setWallpaper, useWallpaper } from "@/lib/wallpaper";
 import { type ThemePref, setThemePref, useThemePref } from "@/lib/theme";
-import { type AppId, DEMOS, openApp } from "@/lib/desktop";
+import { type AppId, DESKTOP_DEMOS, openApp } from "@/lib/desktop";
+
+/** A project's picture as an icon; its initial where there isn't one yet. */
+function ProjectIcon({ p }: { p: Project }) {
+  const shot = p.shots?.[0];
+  const src = shot?.kind === "image" ? shot.src : shot?.kind === "video" ? shot.poster : null;
+  if (src) return <img className="fi fi-shot" src={src} alt="" loading="lazy" draggable={false} style={shot?.kind === "image" && shot.focus ? { objectPosition: shot.focus } : undefined} />;
+  return <i className={p.slug === "vayucast" ? "fi fi-shot dock-icon di-vayucast" : "fi fi-project"} aria-hidden="true">{p.slug === "vayucast" ? "" : p.name.slice(0, 1)}</i>;
+}
+
+const liveLink = (p: Project) => p.links.find((l) => /\blive\b/i.test(l.label))?.href;
 
 /** The apps on the sahaj.os desktop. Everything they show comes from the same content as the page. */
 
@@ -51,14 +62,14 @@ export function Finder() {
                   }}
                   onDoubleClick={() => open(p.slug)}
                 >
-                  <i className="fi fi-project" aria-hidden="true">{p.name.slice(0, 1)}</i>
+                  <ProjectIcon p={p} />
                   <span>{p.name}</span>
                 </button>
               </li>
             ))}
           </ul>
           <aside className="finder-preview" aria-live="polite">
-            <i className="fi fi-project big" aria-hidden="true">{project.name.slice(0, 1)}</i>
+            {project.shots ? <div className="finder-shot" key={project.slug}><ProjectShot shot={project.shots[0]} /></div> : <i className="fi fi-project big" aria-hidden="true">{project.name.slice(0, 1)}</i>}
             <h3>{project.name}</h3>
             {project.fullName && <p className="full-name">{project.fullName}</p>}
             <p className="tagline">{project.tagline}</p>
@@ -74,12 +85,14 @@ export function Finder() {
               {project.stack.slice(0, 5).map((s) => <li key={s}>{s}</li>)}
             </ul>
             <div className="finder-actions">
-              {DEMOS[project.slug] && (
-                <button type="button" className="pill-link primary" onClick={() => openApp(DEMOS[project.slug]!)}>
+              {DESKTOP_DEMOS[project.slug] ? (
+                <button type="button" className="pill-link primary" onClick={() => openApp(DESKTOP_DEMOS[project.slug]!)}>
                   Try it
                 </button>
+              ) : (
+                liveLink(project) && <a className="pill-link primary" href={liveLink(project)} target="_blank" rel="noreferrer">Open live ↗</a>
               )}
-              <button type="button" className={`pill-link${DEMOS[project.slug] ? "" : " primary"}`} onClick={() => open(project.slug)}>
+              <button type="button" className={`pill-link${DESKTOP_DEMOS[project.slug] || liveLink(project) ? "" : " primary"}`} onClick={() => open(project.slug)}>
                 Case study
               </button>
             </div>
@@ -106,15 +119,56 @@ export function Finder() {
   );
 }
 
+const PICTURES = [
+  { src: "/portrait.webp", alt: "Sahaj Alatage in a dark suit, hand on chin", title: "Portrait", caption: "On the page, this is drawn from thousands of tokens of this site's own code.", slug: null as string | null },
+  ...projects.flatMap((p) =>
+    (p.shots ?? []).flatMap((s) =>
+      s.kind === "forecast" ? [] : [{ src: s.kind === "video" ? s.poster : s.src, alt: s.alt, title: p.name, caption: s.caption ?? "", slug: p.slug as string | null }],
+    ),
+  ),
+];
+
+/** The portrait and every project picture. Arrow keys or a click on the strip move between them. */
 export function Photos() {
+  const router = useRouter();
+  const [at, setAt] = useState(0);
+  const strip = useRef<HTMLUListElement>(null);
+  const pic = PICTURES[at];
+  const go = (i: number) => {
+    const next = (i + PICTURES.length) % PICTURES.length;
+    setAt(next);
+    haptic("tick");
+    strip.current?.children[next]?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+  };
   return (
-    <figure className="photos">
-      <img src="/portrait.webp" alt="Sahaj Alatage in a dark suit, hand on chin" width={800} height={1000} />
-      <figcaption>
-        <strong>portrait.webp</strong>
-        <span>800 × 1000 · on the page, drawn from tens of thousands of tokens of this site&rsquo;s own code</span>
-      </figcaption>
-    </figure>
+    <div
+      className="photos"
+      onKeyDown={(e) => {
+        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+        e.preventDefault();
+        go(at + (e.key === "ArrowRight" ? 1 : -1));
+      }}
+    >
+      <div className="photos-stage">
+        <img key={pic.src} src={pic.src} alt={pic.alt} draggable={false} />
+        <button type="button" className="photos-go prev" onClick={() => go(at - 1)} aria-label="Previous picture">‹</button>
+        <button type="button" className="photos-go next" onClick={() => go(at + 1)} aria-label="Next picture">›</button>
+      </div>
+      <div className="photos-info" aria-live="polite">
+        <strong>{pic.title}</strong>
+        <span>{pic.caption}</span>
+        {pic.slug && <button type="button" onClick={() => router.push(`/work/${pic.slug}`)}>Case study</button>}
+      </div>
+      <ul className="photos-strip" ref={strip} aria-label="All pictures">
+        {PICTURES.map((p, i) => (
+          <li key={p.src}>
+            <button type="button" aria-pressed={i === at} aria-label={`${p.title}, picture ${i + 1} of ${PICTURES.length}`} onClick={() => go(i)}>
+              <img src={p.src} alt="" loading="lazy" draggable={false} />
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -260,13 +314,14 @@ export function About() {
 }
 
 const TRY: { app: AppId; name: string; line: string }[] = [
+  { app: "unstack", name: "Unstack", line: "Pull a website apart in 3D" },
   { app: "float", name: "FLOAT", line: "The Dynamic Island for Windows" },
   { app: "harika", name: "HARIKA", line: "An AI that lives on your desktop" },
   { app: "vayucast", name: "VayuCast", line: "Tomorrow's air, from real forecasts" },
   { app: "pie", name: "PIE", line: "Edit the words inside a photo" },
 ];
 
-/** The first window on the desktop: who this is, and the four demos to try. */
+/** The first window on the desktop: who this is, and the demos to try. */
 export function Welcome() {
   return (
     <div className="welcome-app">

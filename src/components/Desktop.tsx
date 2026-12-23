@@ -4,12 +4,14 @@ import { type PointerEvent as ReactPointerEvent, type ReactNode, useEffect, useR
 import { createPortal } from "react-dom";
 import { About, Contact, Finder, Notes, Photos, Settings, Welcome } from "@/components/DesktopApps";
 import { DesktopWindow, type Rect, SWITCHER, snapRect } from "@/components/DesktopWindow";
+import { DesktopWidgets } from "@/components/DesktopWidgets";
 import { AppSwitcher, PhoneHome, PhoneStatus } from "@/components/PhoneOS";
 import { BootLog, LockScreen, ScreenSaver } from "@/components/DesktopSession";
 import { Terminal } from "@/components/Terminal";
 import { FloatDemo } from "@/components/demos/FloatDemo";
 import { HarikaDemo } from "@/components/demos/HarikaDemo";
 import { PieDemo } from "@/components/demos/PieDemo";
+import { UnstackDemo } from "@/components/demos/UnstackDemo";
 import { VayuCastDemo } from "@/components/demos/VayuCastDemo";
 import { APPS, type AppId, DOCK, type Snap, TOP, exitDesktop, focusApp, minimiseApp, openApp, setMission, useDesktop } from "@/lib/desktop";
 import { haptic } from "@/lib/haptics";
@@ -23,7 +25,7 @@ import { haptic } from "@/lib/haptics";
 
 const SYSTEM_APPS: AppId[] = ["finder", "terminal", "photos", "notes", "contact", "settings"];
 /** Project demos sit in their own group on the dock. */
-const DEMO_APPS: AppId[] = ["float", "pie", "harika", "vayucast"];
+const DEMO_APPS: AppId[] = ["unstack", "float", "pie", "harika", "vayucast"];
 const ALL_APPS: AppId[] = ["welcome", ...SYSTEM_APPS, ...DEMO_APPS, "about"];
 
 const ICON_W = 92;
@@ -79,6 +81,8 @@ function AppBody({ app, hasResume }: { app: AppId; hasResume: boolean }): ReactN
       return <Settings />;
     case "about":
       return <About />;
+    case "unstack":
+      return <UnstackDemo />;
     case "float":
       return <FloatDemo />;
     case "pie":
@@ -140,7 +144,7 @@ export function Desktop({ hasResume }: { hasResume: boolean }) {
     { id: "work", label: "work", kind: "folder", open: () => openApp("finder") },
     { id: "readme", label: "README.md", kind: "doc", open: () => openApp("notes") },
     { id: "portrait", label: "portrait.webp", kind: "image", open: () => openApp("photos") },
-    { id: "demos", label: "try-these", kind: "demos", open: () => openApp("float") },
+    { id: "demos", label: "try-these", kind: "demos", open: () => openApp("unstack") },
     ...(hasResume ? [{ id: "resume", label: "resume.pdf", kind: "pdf", open: () => window.open("/resume.pdf", "_blank", "noopener") }] : []),
   ];
   const [positions, savePositions] = useIconPositions(icons, vw, vh);
@@ -307,6 +311,7 @@ export function Desktop({ hasResume }: { hasResume: boolean }) {
         onPointerCancel={() => setLasso(null)}
         onClick={(e) => mission && e.target === e.currentTarget && setMission(false)}
       >
+        {!narrow && vw >= 1180 && <DesktopWidgets />}
         {narrow ? (
           <PhoneHome />
         ) : (
