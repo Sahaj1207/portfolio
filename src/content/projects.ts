@@ -504,7 +504,7 @@ export const projects: Project[] = [
       { label: "Source on GitHub", href: "https://github.com/Sahaj1207/crumb" },
     ],
     shots: [
-      { kind: "image", src: "/shots/crumb.webp", w: 1055, h: 460, alt: "Crumb's home page: tonight's leftovers, a short walk away", caption: "The buyer's home page." },
+      { kind: "image", src: "/shots/crumb.webp", w: 1055, h: 594, alt: "Crumb's home page: tonight's leftovers, a short walk away", caption: "The buyer's home page." },
     ],
     pending: ["placement (if any)"],
   },

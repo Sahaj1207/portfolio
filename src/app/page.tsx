@@ -13,7 +13,7 @@ import { site } from "@/content/site";
 const pick = (...slugs: string[]) => slugs.map((s) => projects.find((p) => p.slug === s)!);
 const flagships = pick("unstack", "float", "harika", "vayucast");
 /** The hackathon builds shown here; the rest are on /work. */
-const featuredHackathons = pick("arzi", "verity", "mothertongue-books");
+const featuredHackathons = pick("arzi", "crumb", "mothertongue-books");
 /** Card sizes on this page; anything not listed is a half. */
 const SIZE: Partial<Record<string, CardSize>> = { unstack: "wide", float: "wide", pie: "large", photoproof: "third", arzi: "wide" };
 
@@ -59,7 +59,6 @@ export default function Home() {
               Sahaj <em>Alatage</em>
             </h1>
             <p className="lede">{site.positioning}</p>
-            <p className="open-to"><span className="live-dot" aria-hidden="true" />{site.openTo}</p>
             <ContactLinks />
             <Activity />
           </div>

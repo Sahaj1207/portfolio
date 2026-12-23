@@ -6,8 +6,6 @@ export const site = {
   name: "Sahaj Alatage",
   role: "Software engineer",
   positioning: "I build AI-native apps, desktop tools and mobile software — and the interfaces that make them feel effortless.",
-  /** Shown under the positioning line on the home page. */
-  openTo: "Open to internships where I build with AI",
   url: "https://sahaj-alatage.vercel.app",
   links: {
     github: "https://github.com/Sahaj1207",

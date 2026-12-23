@@ -2188,9 +2188,8 @@ html[data-theme="light"] .inline-demo { box-shadow: 0 20px 60px #2a201014; }
   .work-rows i { grid-column: 2; grid-row: 1; }
 }
 
-/* ── Hero: section links and availability ─────────────────────── */
+/* ── Hero: section links ─────────────────────── */
 
-.open-to { margin-top: 18px; display: flex; align-items: center; font-size: 16px; font-weight: 600; color: var(--ink); }
 .menubar-nav { display: flex; gap: 2px; }
 .menubar-nav a { padding: 8px 10px; border-radius: 10px; font-size: 14px; color: var(--ink-soft); }
 .menubar-nav a:hover { background: #ffffff0d; }
