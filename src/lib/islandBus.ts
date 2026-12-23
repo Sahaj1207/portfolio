@@ -16,6 +16,8 @@ export type Activity =
   | { kind: "mothertongue" }
   | { kind: "pie" }
   | { kind: "orb" }
+  /** One day of the GitHub calendar. `week` holds that week's counts, 0–1, and `day` its place in it. */
+  | { kind: "day"; title: string; body: string; level: number; week: number[]; day: number }
   | { kind: "notify"; title: string; body: string };
 
 type Entry = { activity: Activity; owner: string };

@@ -171,6 +171,7 @@ export default async function Home() {
         <div className="wrap">
           <div className="chapter-head">
             <h2 id="github-title" className="headline group-title">Lately on GitHub</h2>
+            <p className="contrib-hint"><span className="for-mouse">Point at a day</span><span className="for-touch">Slide across the days</span> and watch the island.</p>
           </div>
           <Contributions initial={contributions} profile={site.links.github} />
         </div>

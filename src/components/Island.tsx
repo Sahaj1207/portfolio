@@ -37,6 +37,7 @@ type View =
   | "act-harika"
   | "act-mtb"
   | "act-pie"
+  | "act-day"
   | "notify"
   | "os";
 
@@ -53,6 +54,7 @@ const VIEWS: View[] = [
   "act-harika",
   "act-mtb",
   "act-pie",
+  "act-day",
   "notify",
   "os",
 ];
@@ -63,6 +65,7 @@ const ACTIVITY_VIEW: Record<Activity["kind"], View> = {
   harika: "act-harika",
   mothertongue: "act-mtb",
   pie: "act-pie",
+  day: "act-day",
   orb: "float-orb",
   notify: "notify",
 };
@@ -169,6 +172,7 @@ export function Island() {
         : slotView;
   const shortcut = useShortcut();
   const caseTitle = slotEl?.dataset.islandTitle ?? "";
+  const day = activity?.kind === "day" ? activity : null;
   const notice = activity?.kind === "notify" ? activity : null;
 
   // Write spring values straight to the element — no React re-render per frame.
@@ -814,6 +818,21 @@ export function Island() {
             <span className="i-meta i-fix">
               Please <s>recieve</s> <b>receive</b> the signed PDF
             </span>
+          </span>
+        </div>,
+      )}
+
+      {/* A day from the GitHub calendar, with its week as bars. Fixed width, so sliding across days doesn't jitter. */}
+      {layer(
+        "act-day",
+        <div className="island-content i-day">
+          <span className="i-square" data-level={day?.level ?? 0} />
+          <span className="i-stack">
+            <span className="i-label">{day?.title ?? ""}</span>
+            <span className="i-meta">{day?.body ?? ""}</span>
+          </span>
+          <span className="i-week">
+            {(day?.week ?? []).map((v, i) => <i key={i} data-on={i === day?.day || undefined} style={{ transform: `scaleY(${0.12 + 0.88 * v})` }} />)}
           </span>
         </div>,
       )}
