@@ -186,7 +186,7 @@ export const projects: Project[] = [
   {
     slug: "verity",
     name: "VERITY",
-    tagline: "Financial truth, reconstructed.",
+    tagline: "Checks messy payment proof against real bank records.",
     summary: "A multimodal reconciliation engine that turns messy WhatsApp messages, PDFs, screenshots and bank exports into verified financial conclusions.",
     year: "2026",
     context: "Razorpay AI Buildathon 2026 · AI Finance Controller track",

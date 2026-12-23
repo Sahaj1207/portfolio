@@ -146,11 +146,11 @@ export default function Home() {
             <div className="chapter-head" style={{ marginBottom: 0 }}>
               <p className="eyebrow">who made all this</p>
               <h2 id="portrait-title" className="headline">
-                One person. <em>Every layer.</em>
+                The person <em>behind it</em>.
               </h2>
               <p className="lede">
                 Rust and Tauri on the desktop, C++ under React Native on mobile, multi-agent pipelines in Python, and
-                the web on top — designed, engineered and shipped myself.
+                the web on top. Most of it solo, some with a team, and with AI tools like Claude along the way.
               </p>
               <p className="portrait-note">
                 This portrait is drawn from tens of thousands of tokens of the code that renders this page — keep scrolling and the code turns into the photo.{" "}
@@ -218,7 +218,7 @@ export default function Home() {
         <div className="wrap contact">
           <p className="eyebrow">say hello</p>
           <h2 id="contact-title" className="headline">
-            Let&rsquo;s build something <em>that feels effortless</em>.
+            Have something to build? <em>Let&rsquo;s talk.</em>
           </h2>
           <ContactLinks />
         </div>
